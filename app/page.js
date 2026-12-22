@@ -26,20 +26,111 @@ function dailyCategory() {
   return CATEGORIES[((dayNumber % CATEGORIES.length) + CATEGORIES.length) % CATEGORIES.length];
 }
 
+/* Original carved-cliff / letter-R mark. No emoji, no borrowed art. */
+function LogoMark() {
+  return (
+    <svg className="logo-mark" viewBox="0 0 64 44" aria-hidden="true" focusable="false">
+      <polygon points="2,42 10,18 18,10 26,16 34,7 43,14 52,9 62,42" fill="#9aa7b8" stroke="#1d2733" strokeWidth="3" strokeLinejoin="round" />
+      <polygon points="10,18 18,10 22,42 8,42" fill="#7e8ca0" opacity="0.75" />
+      <polygon points="34,7 43,14 46,42 33,42" fill="#b7c1cf" opacity="0.8" />
+      <path d="M6 30 L58 26 M12 37 L56 34" stroke="#5d6b7f" strokeWidth="2" fill="none" />
+      <text x="32" y="34" textAnchor="middle" fontSize="19" fontWeight="900" fill="#1d2733" fontFamily="ui-monospace, Menlo, monospace">R</text>
+    </svg>
+  );
+}
+
+/* Layered textured backdrop: sky, sun, clouds, distant hills, pine forest. */
+function Scene() {
+  return (
+    <div className="scene" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#6fb7e8" />
+            <stop offset="0.45" stopColor="#a5d6f2" />
+            <stop offset="0.72" stopColor="#d9eec9" />
+            <stop offset="1" stopColor="#7fae62" />
+          </linearGradient>
+          <pattern id="grassTex" width="46" height="30" patternUnits="userSpaceOnUse">
+            <path d="M6 30 L10 16 L14 30 M24 30 L28 12 L33 30 M38 30 L41 19 L45 30" stroke="#4c7a3d" strokeWidth="2.4" fill="none" opacity="0.55" />
+          </pattern>
+          <pattern id="pineTex" width="90" height="120" patternUnits="userSpaceOnUse">
+            <polygon points="45,4 66,48 56,48 74,84 58,84 78,116 12,116 32,84 16,84 34,48 24,48" fill="#2f5d3a" />
+            <rect x="41" y="112" width="8" height="10" fill="#5a4030" />
+          </pattern>
+        </defs>
+        <rect width="1440" height="900" fill="url(#sky)" />
+        <circle cx="1210" cy="118" r="58" fill="#ffe9a3" opacity="0.95" />
+        <circle cx="1210" cy="118" r="92" fill="#fff3c4" opacity="0.35" />
+        <g fill="#ffffff" opacity="0.88">
+          <ellipse cx="210" cy="110" rx="120" ry="34" />
+          <ellipse cx="285" cy="92" rx="82" ry="30" />
+          <ellipse cx="700" cy="74" rx="105" ry="28" />
+          <ellipse cx="770" cy="60" rx="66" ry="24" />
+          <ellipse cx="1050" cy="190" rx="92" ry="24" opacity="0.7" />
+          <ellipse cx="430" cy="205" rx="76" ry="20" opacity="0.65" />
+        </g>
+        <polygon points="0,560 240,430 470,545 720,415 980,540 1210,445 1440,545 1440,900 0,900" fill="#8fb573" opacity="0.75" />
+        <polygon points="0,650 300,545 620,645 930,540 1200,635 1440,565 1440,900 0,900" fill="#67984f" opacity="0.9" />
+        <rect y="700" width="1440" height="200" fill="url(#pineTex)" opacity="0.5" />
+        <rect y="790" width="1440" height="110" fill="#527f3e" />
+        <rect y="790" width="1440" height="110" fill="url(#grassTex)" />
+      </svg>
+    </div>
+  );
+}
+
+function Bust() {
+  return (
+    <svg className="bust" viewBox="0 0 80 92" aria-hidden="true" focusable="false">
+      <path d="M40 6 C55 6 63 18 63 34 C63 46 58 54 51 59 L56 68 C68 72 76 79 78 92 L2 92 C4 79 12 72 24 68 L29 59 C22 54 17 46 17 34 C17 18 25 6 40 6 Z"
+        fill="#c8d0dc" stroke="#46536a" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M24 22 C30 13 50 13 56 22 M27 62 C34 67 46 67 53 62 M14 82 C28 76 52 76 66 82"
+        stroke="#8d99ae" strokeWidth="2.4" fill="none" />
+      <path d="M40 6 L40 58" stroke="#aab5c6" strokeWidth="2" opacity="0.7" />
+    </svg>
+  );
+}
+
 function Mountain({ picks, onRemove }) {
   return (
     <div className="cliff">
-      <div className="ridge" aria-hidden="true">
-        {[12, 22, 15, 24, 17, 23, 13].map((h, i) => (
-          <div key={i} style={{ height: h }} />
-        ))}
-      </div>
+      <svg className="cliff-art" viewBox="0 0 680 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="granite" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#aeb9c9" />
+            <stop offset="0.35" stopColor="#93a1b5" />
+            <stop offset="0.75" stopColor="#78869c" />
+            <stop offset="1" stopColor="#626f85" />
+          </linearGradient>
+        </defs>
+        <polygon points="0,58 70,26 150,44 235,16 330,38 425,12 520,36 600,20 680,48 680,300 0,300" fill="url(#granite)" />
+        <polygon points="0,58 150,44 175,300 0,300" fill="#7c8aa0" opacity="0.65" />
+        <polygon points="330,38 425,12 455,300 345,300" fill="#c0c9d6" opacity="0.55" />
+        <polygon points="520,36 680,48 680,300 560,300" fill="#5f6d84" opacity="0.55" />
+        <g stroke="#54637a" strokeWidth="2.4" opacity="0.65" fill="none">
+          <path d="M8 104 L672 88 M4 152 L676 140 M10 204 L670 192 M6 252 L674 240" />
+          <path d="M120 46 L104 128 L132 196 L112 292 M300 34 L322 118 L298 206 L318 296 M486 28 L466 116 L492 198 L474 294 M604 30 L624 122 L600 214" />
+        </g>
+        <g fill="#2f5d3a">
+          {[18, 52, 612, 646].map((x) => (
+            <g key={x}>
+              <polygon points={`${x},238 ${x + 16},272 ${x + 8},272 ${x + 20},296 ${x - 4},296 ${x + 6},272 ${x - 2},272`} />
+            </g>
+          ))}
+        </g>
+        <g fill="#8d99ae" stroke="#46536a" strokeWidth="2">
+          <polygon points="92,296 122,272 150,296" />
+          <polygon points="500,296 534,268 566,296" />
+          <polygon points="286,296 312,276 340,296" />
+        </g>
+      </svg>
       <div className="niches">
         {[0, 1, 2, 3].map((i) => {
           const pick = picks[i];
           const inner = (
             <>
-              <div className="head" aria-hidden="true" />
+              <Bust />
               <div className={`plaque${pick ? "" : " empty"}`}>
                 {pick ? pick.name : `PICK ${i + 1}`}
               </div>
@@ -60,7 +151,7 @@ function Mountain({ picks, onRemove }) {
           );
         })}
       </div>
-      <div className="talus" aria-hidden="true" />
+      <div className="scree" aria-hidden="true" />
     </div>
   );
 }
@@ -75,14 +166,32 @@ function Progress({ localVotes }) {
       </div>
       <div className="bar"><div className="fill" style={{ width: `${pct}%` }} /></div>
       <p className="proto-note">
-        Prototype count: votes on this device only. Real totals arrive with the database.
+        Prototype count: votes on this device only. Pooled totals arrive with the database (Neon).
       </p>
     </>
   );
 }
 
+function ResultRow({ candidate, pct, count, total, mine }) {
+  return (
+    <li className={mine ? "mine" : ""}>
+      <div className="result-top">
+        <span className="result-name">{candidate.name}{mine ? " ★" : ""}</span>
+        <span className="count">{pct}% of lists</span>
+      </div>
+      <div className="pct-bar" role="img" aria-label={`${candidate.name} is on ${pct}% of lists`}>
+        <div className="pct-fill" style={{ width: `${pct}%` }} />
+      </div>
+      <div className="result-sub">on {count} of {total} {total === 1 ? "list" : "lists"}</div>
+    </li>
+  );
+}
+
 export default function Home() {
-  const [categoryId, setCategoryId] = useState(null); // null = home
+  const daily = useMemo(dailyCategory, []);
+  // Default screen: today's daily poll, open immediately.
+  const [categoryId, setCategoryId] = useState(daily.id);
+  const [browsing, setBrowsing] = useState(false);
   const [votes, setVotes] = useState({}); // categoryId -> [candidateId x4]
   const [drafts, setDrafts] = useState({}); // categoryId -> [candidateId]
   const [editing, setEditing] = useState(false);
@@ -96,15 +205,20 @@ export default function Home() {
     setReady(true);
   }, []);
 
-  const daily = useMemo(dailyCategory, []);
-  const category = CATEGORIES.find((c) => c.id === categoryId) ?? null;
+  const category = CATEGORIES.find((c) => c.id === categoryId) ?? daily;
 
   function openCategory(id) {
     setCategoryId(id);
+    setBrowsing(false);
     setEditing(false);
     setQuery("");
     setSuggestion("");
     setSuggestMsg("");
+    window.scrollTo(0, 0);
+  }
+
+  function openBrowse() {
+    setBrowsing(true);
     window.scrollTo(0, 0);
   }
 
@@ -113,25 +227,50 @@ export default function Home() {
     localStorage.setItem(VOTES_KEY, JSON.stringify(next));
   }
 
-  if (!category) {
+  const header = (
+    <>
+      <Scene />
+      <div className="top">
+        <button type="button" className="logo" onClick={() => openCategory(daily.id)} aria-label="Rushmore — today's daily">
+          <LogoMark />
+          <span>RUSHMORE</span>
+        </button>
+        <div className="placeholders">
+          <span className="soon" title="Coming soon">🔥 Streak soon</span>
+          <span className="soon" title="Coming soon">Sign in soon</span>
+        </div>
+      </div>
+      <nav className="tabs" aria-label="Main">
+        <button
+          type="button"
+          className={!browsing && category.id === daily.id ? "tab active" : "tab"}
+          onClick={() => openCategory(daily.id)}
+        >
+          ★ Daily
+        </button>
+        <button
+          type="button"
+          className={browsing ? "tab active" : "tab"}
+          onClick={openBrowse}
+        >
+          Browse all
+        </button>
+      </nav>
+    </>
+  );
+
+  if (browsing) {
     return (
       <main className="wrap">
-        <Header onHome={() => openCategory(null)} />
-        <div className="daily-label">★ TODAY&apos;S MOUNTAIN ★</div>
-        <h1>{daily.emoji} {daily.title}</h1>
-        <p className="tagline">Pick your four. Carve them in stone.</p>
-        <button type="button" className="card" onClick={() => openCategory(daily.id)}>
-          <h2>{daily.emoji} {daily.title}</h2>
-          <p>{daily.candidates.length} candidates · pick exactly 4</p>
-          {ready && votes[daily.id] && <span className="voted-tag">✓ You carved this one</span>}
-        </button>
-
+        {header}
         <div className="daily-label">BROWSE ALL CATEGORIES</div>
+        <h1>Pick a mountain</h1>
+        <p className="tagline">Today&apos;s daily is {daily.title}. Every category is open to carve.</p>
         <div className="browse">
           {CATEGORIES.map((c) => (
             <button key={c.id} type="button" className="card" onClick={() => openCategory(c.id)}>
               <h2>{c.emoji} {c.title}</h2>
-              <p>{c.candidates.length} candidates</p>
+              <p>{c.candidates.length} candidates{c.id === daily.id ? " · today's daily" : ""}</p>
               {ready && votes[c.id] && <span className="voted-tag">✓ Carved</span>}
             </button>
           ))}
@@ -147,6 +286,21 @@ export default function Home() {
   const draftIds = drafts[category.id] ?? (editing && myVote ? myVote : []);
   const picks = draftIds.map((id) => byId.get(id)).filter(Boolean);
   const localVotes = myVote ? 1 : 0;
+
+  // Ballots known to this device. When Neon pooling lands, this becomes
+  // every player's ballot and the percentages below pool automatically.
+  const ballots = myVote ? [myVote] : [];
+  const totalLists = ballots.length;
+  const counts = new Map();
+  for (const ballot of ballots) {
+    for (const id of ballot) counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  const pctOf = (id) => (totalLists ? Math.round(((counts.get(id) ?? 0) / totalLists) * 100) : 0);
+  const topResults = [...counts.entries()]
+    .map(([id, count]) => ({ candidate: byId.get(id), count, pct: pctOf(id) }))
+    .filter((r) => r.candidate)
+    .sort((a, b) => b.pct - a.pct || b.count - a.count || a.candidate.name.localeCompare(b.candidate.name))
+    .slice(0, 10);
 
   const q = query.trim().toLowerCase();
   const matches = category.candidates.filter(
@@ -193,14 +347,12 @@ export default function Home() {
 
   return (
     <main className="wrap">
-      <Header onHome={() => openCategory(null)} />
-      <button type="button" className="back" onClick={() => openCategory(null)}>
-        ← All categories
-      </button>
+      {header}
       <div className="daily-label">
         {category.id === daily.id ? "★ TODAY'S MOUNTAIN ★" : "MOUNT RUSHMORE OF"}
       </div>
       <h1>{category.emoji} {category.title}</h1>
+      <p className="tagline">Pick your four. Carve them in stone.</p>
 
       <Mountain
         picks={showResults ? myVote.map((id) => byId.get(id)).filter(Boolean) : picks}
@@ -212,15 +364,35 @@ export default function Home() {
         <section className="card results" style={{ marginTop: 16 }}>
           <h2>✓ Carved!</h2>
           <p style={{ marginBottom: 10 }}>
-            Your Mount Rushmore of {category.title}. Counts below are prototype
-            counts from this device only.
+            Your Mount Rushmore of {category.title}, and how often each pick
+            shows up on people&apos;s lists. Right now this counts lists on
+            this device only ({totalLists} {totalLists === 1 ? "list" : "lists"} so far) —
+            once votes pool in the database, these percentages cover everyone.
           </p>
+          <h3 className="results-heading">Your four</h3>
           <ul>
             {myVote.map((id) => (
-              <li key={id}>
-                <span>{byId.get(id)?.name}</span>
-                <span className="count">1 vote · 100%</span>
-              </li>
+              <ResultRow
+                key={id}
+                candidate={byId.get(id)}
+                pct={pctOf(id)}
+                count={counts.get(id) ?? 0}
+                total={totalLists}
+                mine
+              />
+            ))}
+          </ul>
+          <h3 className="results-heading">Top of the mountain so far</h3>
+          <ul>
+            {topResults.map((r) => (
+              <ResultRow
+                key={r.candidate.id}
+                candidate={r.candidate}
+                pct={r.pct}
+                count={r.count}
+                total={totalLists}
+                mine={myVote.includes(r.candidate.id)}
+              />
             ))}
           </ul>
           <div className="actions">
@@ -252,7 +424,7 @@ export default function Home() {
           <div className="candidates">
             {matches.length === 0 && (
               <div className="no-results">
-                No matches. Only listed candidates can be picked — suggest the missing one below.
+                No matches. Only listed candidates can be picked — suggest what&apos;s missing below.
               </div>
             )}
             {matches.map((c) => {
@@ -282,8 +454,21 @@ export default function Home() {
         </>
       )}
 
+      <section className="other-cats">
+        <div className="daily-label">OTHER MOUNTAINS</div>
+        <div className="browse">
+          {CATEGORIES.filter((c) => c.id !== category.id).map((c) => (
+            <button key={c.id} type="button" className="card" onClick={() => openCategory(c.id)}>
+              <h2>{c.emoji} {c.title}</h2>
+              <p>{c.candidates.length} candidates{c.id === daily.id ? " · today's daily" : ""}</p>
+              {ready && votes[c.id] && <span className="voted-tag">✓ Carved</span>}
+            </button>
+          ))}
+        </div>
+      </section>
+
       <section className="suggest">
-        <h3>Missing someone?</h3>
+        <h3>Missing something?</h3>
         <div className="suggest-row">
           <input
             type="text"
@@ -302,18 +487,6 @@ export default function Home() {
 
       <Footer />
     </main>
-  );
-}
-
-function Header({ onHome }) {
-  return (
-    <div className="top">
-      <button type="button" className="logo" onClick={onHome}>🗿 RUSHMORE</button>
-      <div className="placeholders">
-        <span className="soon" title="Coming soon">🔥 Streak soon</span>
-        <span className="soon" title="Coming soon">Sign in soon</span>
-      </div>
-    </div>
   );
 }
 
