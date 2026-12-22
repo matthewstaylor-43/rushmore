@@ -7,6 +7,22 @@ const CATEGORIES = data.categories;
 const QUIZ_UNLOCK_VOTES = 200;
 const VOTES_KEY = "rushmore:votes";
 const SUGGESTIONS_KEY = "rushmore:suggestions";
+const DEVICE_KEY = "rushmore:deviceId";
+
+// Persistent anonymous id so the database keeps one ballot per device
+// per category. Not an account; just a random UUID in localStorage.
+function getDeviceId() {
+  try {
+    let id = localStorage.getItem(DEVICE_KEY);
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem(DEVICE_KEY, id);
+    }
+    return id;
+  } catch {
+    return null;
+  }
+}
 
 function loadJson(key, fallback) {
   try {
@@ -156,17 +172,19 @@ function Mountain({ picks, onRemove }) {
   );
 }
 
-function Progress({ localVotes }) {
-  const pct = Math.min(100, (localVotes / QUIZ_UNLOCK_VOTES) * 100);
+function Progress({ votes, pooled }) {
+  const pct = Math.min(100, (votes / QUIZ_UNLOCK_VOTES) * 100);
   return (
     <>
       <div className="progress-label">
         <span>Quiz unlocks at {QUIZ_UNLOCK_VOTES} votes</span>
-        <span>{localVotes} / {QUIZ_UNLOCK_VOTES}</span>
+        <span>{votes} / {QUIZ_UNLOCK_VOTES}</span>
       </div>
       <div className="bar"><div className="fill" style={{ width: `${pct}%` }} /></div>
       <p className="proto-note">
-        Prototype count: votes on this device only. Pooled totals arrive with the database (Neon).
+        {pooled
+          ? `${votes} ${votes === 1 ? "list" : "lists"} so far, counting everyone.`
+          : "Prototype count: votes on this device only."}
       </p>
     </>
   );
@@ -199,11 +217,32 @@ export default function Home() {
   const [suggestion, setSuggestion] = useState("");
   const [suggestMsg, setSuggestMsg] = useState("");
   const [ready, setReady] = useState(false);
+  // categoryId -> { totalBallots, results } from /api/results when the
+  // database is connected; absent = fall back to on-device counts.
+  const [pooled, setPooled] = useState({});
 
   useEffect(() => {
     setVotes(loadJson(VOTES_KEY, {}));
+    getDeviceId();
     setReady(true);
   }, []);
+
+  async function refreshPooled(catId) {
+    try {
+      const res = await fetch(`/api/results?categoryId=${encodeURIComponent(catId)}`);
+      const json = await res.json();
+      if (json.pooled) {
+        setPooled((prev) => ({ ...prev, [catId]: json }));
+      }
+    } catch {
+      // Offline or no database: local counts carry on.
+    }
+  }
+
+  useEffect(() => {
+    if (!browsing) refreshPooled(categoryId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [categoryId, browsing]);
 
   const category = CATEGORIES.find((c) => c.id === categoryId) ?? daily;
 
@@ -285,22 +324,43 @@ export default function Home() {
   const showResults = ready && myVote && !editing;
   const draftIds = drafts[category.id] ?? (editing && myVote ? myVote : []);
   const picks = draftIds.map((id) => byId.get(id)).filter(Boolean);
-  const localVotes = myVote ? 1 : 0;
 
-  // Ballots known to this device. When Neon pooling lands, this becomes
-  // every player's ballot and the percentages below pool automatically.
+  // Pooled results from Neon when available; otherwise this device only.
+  const pooledCat = pooled[category.id] ?? null;
+  const isPooled = Boolean(pooledCat && pooledCat.totalBallots > 0);
   const ballots = myVote ? [myVote] : [];
-  const totalLists = ballots.length;
+  const totalLists = isPooled ? pooledCat.totalBallots : ballots.length;
   const counts = new Map();
-  for (const ballot of ballots) {
-    for (const id of ballot) counts.set(id, (counts.get(id) ?? 0) + 1);
+  const pcts = new Map();
+  if (isPooled) {
+    for (const r of pooledCat.results) {
+      counts.set(r.candidateId, r.count);
+      pcts.set(r.candidateId, Math.round(r.pct));
+    }
+  } else {
+    for (const ballot of ballots) {
+      for (const id of ballot) counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
   }
-  const pctOf = (id) => (totalLists ? Math.round(((counts.get(id) ?? 0) / totalLists) * 100) : 0);
+  const pctOf = (id) =>
+    isPooled
+      ? pcts.get(id) ?? 0
+      : totalLists
+        ? Math.round(((counts.get(id) ?? 0) / totalLists) * 100)
+        : 0;
   const topResults = [...counts.entries()]
-    .map(([id, count]) => ({ candidate: byId.get(id), count, pct: pctOf(id) }))
-    .filter((r) => r.candidate)
+    .filter(([, count]) => count > 0)
+    .map(([id, count]) => ({
+      candidate: byId.get(id) ?? {
+        id,
+        name: pooledCat?.results.find((r) => r.candidateId === id)?.name ?? id,
+      },
+      count,
+      pct: pctOf(id),
+    }))
     .sort((a, b) => b.pct - a.pct || b.count - a.count || a.candidate.name.localeCompare(b.candidate.name))
     .slice(0, 10);
+  const progressVotes = isPooled ? pooledCat.totalBallots : myVote ? 1 : 0;
 
   const q = query.trim().toLowerCase();
   const matches = category.candidates.filter(
@@ -320,29 +380,74 @@ export default function Home() {
     setDrafts({ ...drafts, [category.id]: next });
   }
 
-  function carve() {
+  async function carve() {
     if (draftIds.length !== 4) return;
     saveVotes({ ...votes, [category.id]: draftIds });
     setEditing(false);
     window.scrollTo(0, 0);
+    // Pool the ballot in Neon when connected; local copy stays either way.
+    try {
+      const res = await fetch("/api/vote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          categoryId: category.id,
+          candidateIds: draftIds,
+          deviceId: getDeviceId(),
+        }),
+      });
+      const json = await res.json();
+      if (json.pooled) await refreshPooled(category.id);
+    } catch {
+      // No database / offline: on-device vote already saved.
+    }
   }
 
-  function resetVote() {
+  async function resetVote() {
     const next = { ...votes };
     delete next[category.id];
     saveVotes(next);
     setDrafts({ ...drafts, [category.id]: [] });
     setEditing(false);
+    try {
+      const res = await fetch("/api/vote", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ categoryId: category.id, deviceId: getDeviceId() }),
+      });
+      const json = await res.json();
+      if (json.pooled) await refreshPooled(category.id);
+    } catch {
+      // Local reset already done.
+    }
   }
 
-  function submitSuggestion() {
+  async function submitSuggestion() {
     const text = suggestion.trim();
     if (!text) return;
-    const all = loadJson(SUGGESTIONS_KEY, []);
-    all.push({ category: category.id, text, at: new Date().toISOString() });
-    localStorage.setItem(SUGGESTIONS_KEY, JSON.stringify(all));
     setSuggestion("");
-    setSuggestMsg(`Thanks! “${text}” saved on this device for review.`);
+    try {
+      const res = await fetch("/api/suggest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          categoryId: category.id,
+          text,
+          deviceId: getDeviceId(),
+        }),
+      });
+      const json = await res.json();
+      if (json.pooled && json.ok) {
+        setSuggestMsg(`Thanks! “${text}” sent for review.`);
+        return;
+      }
+      throw new Error("not pooled");
+    } catch {
+      const all = loadJson(SUGGESTIONS_KEY, []);
+      all.push({ category: category.id, text, at: new Date().toISOString() });
+      localStorage.setItem(SUGGESTIONS_KEY, JSON.stringify(all));
+      setSuggestMsg(`Thanks! “${text}” saved on this device for review.`);
+    }
   }
 
   return (
@@ -358,16 +463,17 @@ export default function Home() {
         picks={showResults ? myVote.map((id) => byId.get(id)).filter(Boolean) : picks}
         onRemove={showResults ? null : toggle}
       />
-      <Progress localVotes={localVotes} />
+      <Progress votes={progressVotes} pooled={isPooled} />
 
       {showResults ? (
         <section className="card results" style={{ marginTop: 16 }}>
           <h2>✓ Carved!</h2>
           <p style={{ marginBottom: 10 }}>
             Your Mount Rushmore of {category.title}, and how often each pick
-            shows up on people&apos;s lists. Right now this counts lists on
-            this device only ({totalLists} {totalLists === 1 ? "list" : "lists"} so far) —
-            once votes pool in the database, these percentages cover everyone.
+            shows up on people&apos;s lists.{" "}
+            {isPooled
+              ? `${totalLists} ${totalLists === 1 ? "list" : "lists"} so far, counting everyone.`
+              : `Right now this counts lists on this device only (${totalLists} ${totalLists === 1 ? "list" : "lists"} so far).`}
           </p>
           <h3 className="results-heading">Your four</h3>
           <ul>
