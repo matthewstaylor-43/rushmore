@@ -1,0 +1,2527 @@
+{
+  "categories": [
+    {
+      "id": "us-presidents",
+      "title": "U.S. Presidents",
+      "emoji": "🏛️",
+      "candidates": [
+        {
+          "id": "george-washington-1-1789-1797",
+          "name": "George Washington",
+          "subtitle": "#1 · 1789–1797",
+          "aliases": [
+            "Washington"
+          ]
+        },
+        {
+          "id": "john-adams-2-1797-1801",
+          "name": "John Adams",
+          "subtitle": "#2 · 1797–1801",
+          "aliases": [
+            "Adams"
+          ]
+        },
+        {
+          "id": "thomas-jefferson-3-1801-1809",
+          "name": "Thomas Jefferson",
+          "subtitle": "#3 · 1801–1809",
+          "aliases": [
+            "Jefferson"
+          ]
+        },
+        {
+          "id": "james-madison-4-1809-1817",
+          "name": "James Madison",
+          "subtitle": "#4 · 1809–1817",
+          "aliases": [
+            "Madison"
+          ]
+        },
+        {
+          "id": "james-monroe-5-1817-1825",
+          "name": "James Monroe",
+          "subtitle": "#5 · 1817–1825",
+          "aliases": [
+            "Monroe"
+          ]
+        },
+        {
+          "id": "john-quincy-adams-6-1825-1829",
+          "name": "John Quincy Adams",
+          "subtitle": "#6 · 1825–1829",
+          "aliases": [
+            "Quincy Adams",
+            "J.Q. Adams"
+          ]
+        },
+        {
+          "id": "andrew-jackson-7-1829-1837",
+          "name": "Andrew Jackson",
+          "subtitle": "#7 · 1829–1837",
+          "aliases": [
+            "Jackson"
+          ]
+        },
+        {
+          "id": "martin-van-buren-8-1837-1841",
+          "name": "Martin Van Buren",
+          "subtitle": "#8 · 1837–1841",
+          "aliases": [
+            "Van Buren"
+          ]
+        },
+        {
+          "id": "william-henry-harrison-9-1841",
+          "name": "William Henry Harrison",
+          "subtitle": "#9 · 1841",
+          "aliases": [
+            "W.H. Harrison",
+            "Harrison"
+          ]
+        },
+        {
+          "id": "john-tyler-10-1841-1845",
+          "name": "John Tyler",
+          "subtitle": "#10 · 1841–1845",
+          "aliases": [
+            "Tyler"
+          ]
+        },
+        {
+          "id": "james-k-polk-11-1845-1849",
+          "name": "James K. Polk",
+          "subtitle": "#11 · 1845–1849",
+          "aliases": [
+            "Polk"
+          ]
+        },
+        {
+          "id": "zachary-taylor-12-1849-1850",
+          "name": "Zachary Taylor",
+          "subtitle": "#12 · 1849–1850",
+          "aliases": [
+            "Taylor"
+          ]
+        },
+        {
+          "id": "millard-fillmore-13-1850-1853",
+          "name": "Millard Fillmore",
+          "subtitle": "#13 · 1850–1853",
+          "aliases": [
+            "Fillmore"
+          ]
+        },
+        {
+          "id": "franklin-pierce-14-1853-1857",
+          "name": "Franklin Pierce",
+          "subtitle": "#14 · 1853–1857",
+          "aliases": [
+            "Pierce"
+          ]
+        },
+        {
+          "id": "james-buchanan-15-1857-1861",
+          "name": "James Buchanan",
+          "subtitle": "#15 · 1857–1861",
+          "aliases": [
+            "Buchanan"
+          ]
+        },
+        {
+          "id": "abraham-lincoln-16-1861-1865",
+          "name": "Abraham Lincoln",
+          "subtitle": "#16 · 1861–1865",
+          "aliases": [
+            "Lincoln",
+            "Abe Lincoln"
+          ]
+        },
+        {
+          "id": "andrew-johnson-17-1865-1869",
+          "name": "Andrew Johnson",
+          "subtitle": "#17 · 1865–1869",
+          "aliases": [
+            "Johnson"
+          ]
+        },
+        {
+          "id": "ulysses-s-grant-18-1869-1877",
+          "name": "Ulysses S. Grant",
+          "subtitle": "#18 · 1869–1877",
+          "aliases": [
+            "Grant"
+          ]
+        },
+        {
+          "id": "rutherford-b-hayes-19-1877-1881",
+          "name": "Rutherford B. Hayes",
+          "subtitle": "#19 · 1877–1881",
+          "aliases": [
+            "Hayes"
+          ]
+        },
+        {
+          "id": "james-a-garfield-20-1881",
+          "name": "James A. Garfield",
+          "subtitle": "#20 · 1881",
+          "aliases": [
+            "Garfield"
+          ]
+        },
+        {
+          "id": "chester-a-arthur-21-1881-1885",
+          "name": "Chester A. Arthur",
+          "subtitle": "#21 · 1881–1885",
+          "aliases": [
+            "Arthur"
+          ]
+        },
+        {
+          "id": "grover-cleveland-22-24-1885-1889-1893-1897",
+          "name": "Grover Cleveland",
+          "subtitle": "#22/24 · 1885–1889, 1893–1897",
+          "aliases": [
+            "Cleveland"
+          ]
+        },
+        {
+          "id": "benjamin-harrison-23-1889-1893",
+          "name": "Benjamin Harrison",
+          "subtitle": "#23 · 1889–1893",
+          "aliases": [
+            "B. Harrison",
+            "Harrison"
+          ]
+        },
+        {
+          "id": "william-mckinley-25-1897-1901",
+          "name": "William McKinley",
+          "subtitle": "#25 · 1897–1901",
+          "aliases": [
+            "McKinley"
+          ]
+        },
+        {
+          "id": "theodore-roosevelt-26-1901-1909",
+          "name": "Theodore Roosevelt",
+          "subtitle": "#26 · 1901–1909",
+          "aliases": [
+            "Teddy Roosevelt",
+            "T. Roosevelt",
+            "Roosevelt"
+          ]
+        },
+        {
+          "id": "william-howard-taft-27-1909-1913",
+          "name": "William Howard Taft",
+          "subtitle": "#27 · 1909–1913",
+          "aliases": [
+            "Taft"
+          ]
+        },
+        {
+          "id": "woodrow-wilson-28-1913-1921",
+          "name": "Woodrow Wilson",
+          "subtitle": "#28 · 1913–1921",
+          "aliases": [
+            "Wilson"
+          ]
+        },
+        {
+          "id": "warren-g-harding-29-1921-1923",
+          "name": "Warren G. Harding",
+          "subtitle": "#29 · 1921–1923",
+          "aliases": [
+            "Harding"
+          ]
+        },
+        {
+          "id": "calvin-coolidge-30-1923-1929",
+          "name": "Calvin Coolidge",
+          "subtitle": "#30 · 1923–1929",
+          "aliases": [
+            "Coolidge"
+          ]
+        },
+        {
+          "id": "herbert-hoover-31-1929-1933",
+          "name": "Herbert Hoover",
+          "subtitle": "#31 · 1929–1933",
+          "aliases": [
+            "Hoover"
+          ]
+        },
+        {
+          "id": "franklin-d-roosevelt-32-1933-1945",
+          "name": "Franklin D. Roosevelt",
+          "subtitle": "#32 · 1933–1945",
+          "aliases": [
+            "FDR",
+            "Franklin Roosevelt",
+            "Roosevelt"
+          ]
+        },
+        {
+          "id": "harry-s-truman-33-1945-1953",
+          "name": "Harry S. Truman",
+          "subtitle": "#33 · 1945–1953",
+          "aliases": [
+            "Truman"
+          ]
+        },
+        {
+          "id": "dwight-d-eisenhower-34-1953-1961",
+          "name": "Dwight D. Eisenhower",
+          "subtitle": "#34 · 1953–1961",
+          "aliases": [
+            "Eisenhower",
+            "Ike"
+          ]
+        },
+        {
+          "id": "john-f-kennedy-35-1961-1963",
+          "name": "John F. Kennedy",
+          "subtitle": "#35 · 1961–1963",
+          "aliases": [
+            "JFK",
+            "Kennedy"
+          ]
+        },
+        {
+          "id": "lyndon-b-johnson-36-1963-1969",
+          "name": "Lyndon B. Johnson",
+          "subtitle": "#36 · 1963–1969",
+          "aliases": [
+            "LBJ",
+            "Johnson"
+          ]
+        },
+        {
+          "id": "richard-nixon-37-1969-1974",
+          "name": "Richard Nixon",
+          "subtitle": "#37 · 1969–1974",
+          "aliases": [
+            "Nixon"
+          ]
+        },
+        {
+          "id": "gerald-ford-38-1974-1977",
+          "name": "Gerald Ford",
+          "subtitle": "#38 · 1974–1977",
+          "aliases": [
+            "Ford"
+          ]
+        },
+        {
+          "id": "jimmy-carter-39-1977-1981",
+          "name": "Jimmy Carter",
+          "subtitle": "#39 · 1977–1981",
+          "aliases": [
+            "Carter"
+          ]
+        },
+        {
+          "id": "ronald-reagan-40-1981-1989",
+          "name": "Ronald Reagan",
+          "subtitle": "#40 · 1981–1989",
+          "aliases": [
+            "Reagan"
+          ]
+        },
+        {
+          "id": "george-h-w-bush-41-1989-1993",
+          "name": "George H. W. Bush",
+          "subtitle": "#41 · 1989–1993",
+          "aliases": [
+            "Bush Sr.",
+            "George Bush",
+            "Bush"
+          ]
+        },
+        {
+          "id": "bill-clinton-42-1993-2001",
+          "name": "Bill Clinton",
+          "subtitle": "#42 · 1993–2001",
+          "aliases": [
+            "Clinton",
+            "William Clinton"
+          ]
+        },
+        {
+          "id": "george-w-bush-43-2001-2009",
+          "name": "George W. Bush",
+          "subtitle": "#43 · 2001–2009",
+          "aliases": [
+            "Bush Jr.",
+            "George Bush",
+            "Bush",
+            "Dubya"
+          ]
+        },
+        {
+          "id": "barack-obama-44-2009-2017",
+          "name": "Barack Obama",
+          "subtitle": "#44 · 2009–2017",
+          "aliases": [
+            "Obama"
+          ]
+        },
+        {
+          "id": "donald-trump-45-47-2017-2021-2025-present",
+          "name": "Donald Trump",
+          "subtitle": "#45/47 · 2017–2021, 2025–present",
+          "aliases": [
+            "Trump"
+          ]
+        },
+        {
+          "id": "joe-biden-46-2021-2025",
+          "name": "Joe Biden",
+          "subtitle": "#46 · 2021–2025",
+          "aliases": [
+            "Biden",
+            "Joseph Biden"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us-cities",
+      "title": "U.S. Cities",
+      "emoji": "🌆",
+      "candidates": [
+        {
+          "id": "new-york-ny-1-by-population",
+          "name": "New York, NY",
+          "subtitle": "#1 by population",
+          "aliases": [
+            "NYC",
+            "New York City"
+          ]
+        },
+        {
+          "id": "los-angeles-ca-2-by-population",
+          "name": "Los Angeles, CA",
+          "subtitle": "#2 by population",
+          "aliases": [
+            "LA"
+          ]
+        },
+        {
+          "id": "chicago-il-3-by-population",
+          "name": "Chicago, IL",
+          "subtitle": "#3 by population",
+          "aliases": []
+        },
+        {
+          "id": "houston-tx-4-by-population",
+          "name": "Houston, TX",
+          "subtitle": "#4 by population",
+          "aliases": []
+        },
+        {
+          "id": "phoenix-az-state-capital-5-by-population",
+          "name": "Phoenix, AZ",
+          "subtitle": "State capital · #5 by population",
+          "aliases": []
+        },
+        {
+          "id": "philadelphia-pa-6-by-population",
+          "name": "Philadelphia, PA",
+          "subtitle": "#6 by population",
+          "aliases": []
+        },
+        {
+          "id": "san-antonio-tx-7-by-population",
+          "name": "San Antonio, TX",
+          "subtitle": "#7 by population",
+          "aliases": []
+        },
+        {
+          "id": "san-diego-ca-8-by-population",
+          "name": "San Diego, CA",
+          "subtitle": "#8 by population",
+          "aliases": []
+        },
+        {
+          "id": "dallas-tx-9-by-population",
+          "name": "Dallas, TX",
+          "subtitle": "#9 by population",
+          "aliases": []
+        },
+        {
+          "id": "jacksonville-fl-10-by-population",
+          "name": "Jacksonville, FL",
+          "subtitle": "#10 by population",
+          "aliases": []
+        },
+        {
+          "id": "fort-worth-tx-11-by-population",
+          "name": "Fort Worth, TX",
+          "subtitle": "#11 by population",
+          "aliases": [
+            "Ft. Worth"
+          ]
+        },
+        {
+          "id": "san-jose-ca-12-by-population",
+          "name": "San Jose, CA",
+          "subtitle": "#12 by population",
+          "aliases": []
+        },
+        {
+          "id": "austin-tx-state-capital-13-by-population",
+          "name": "Austin, TX",
+          "subtitle": "State capital · #13 by population",
+          "aliases": []
+        },
+        {
+          "id": "charlotte-nc-14-by-population",
+          "name": "Charlotte, NC",
+          "subtitle": "#14 by population",
+          "aliases": []
+        },
+        {
+          "id": "columbus-oh-state-capital-15-by-population",
+          "name": "Columbus, OH",
+          "subtitle": "State capital · #15 by population",
+          "aliases": []
+        },
+        {
+          "id": "indianapolis-in-state-capital-16-by-population",
+          "name": "Indianapolis, IN",
+          "subtitle": "State capital · #16 by population",
+          "aliases": []
+        },
+        {
+          "id": "san-francisco-ca-17-by-population",
+          "name": "San Francisco, CA",
+          "subtitle": "#17 by population",
+          "aliases": [
+            "SF",
+            "San Fran"
+          ]
+        },
+        {
+          "id": "seattle-wa-18-by-population",
+          "name": "Seattle, WA",
+          "subtitle": "#18 by population",
+          "aliases": []
+        },
+        {
+          "id": "denver-co-state-capital-19-by-population",
+          "name": "Denver, CO",
+          "subtitle": "State capital · #19 by population",
+          "aliases": []
+        },
+        {
+          "id": "oklahoma-city-ok-state-capital-20-by-population",
+          "name": "Oklahoma City, OK",
+          "subtitle": "State capital · #20 by population",
+          "aliases": [
+            "OKC"
+          ]
+        },
+        {
+          "id": "nashville-tn-state-capital-21-by-population",
+          "name": "Nashville, TN",
+          "subtitle": "State capital · #21 by population",
+          "aliases": []
+        },
+        {
+          "id": "washington-dc-22-by-population",
+          "name": "Washington, DC",
+          "subtitle": "#22 by population",
+          "aliases": [
+            "Washington DC",
+            "DC",
+            "District of Columbia"
+          ]
+        },
+        {
+          "id": "el-paso-tx-23-by-population",
+          "name": "El Paso, TX",
+          "subtitle": "#23 by population",
+          "aliases": []
+        },
+        {
+          "id": "las-vegas-nv-24-by-population",
+          "name": "Las Vegas, NV",
+          "subtitle": "#24 by population",
+          "aliases": [
+            "Vegas"
+          ]
+        },
+        {
+          "id": "boston-ma-state-capital-25-by-population",
+          "name": "Boston, MA",
+          "subtitle": "State capital · #25 by population",
+          "aliases": []
+        },
+        {
+          "id": "detroit-mi-26-by-population",
+          "name": "Detroit, MI",
+          "subtitle": "#26 by population",
+          "aliases": []
+        },
+        {
+          "id": "louisville-ky-27-by-population",
+          "name": "Louisville, KY",
+          "subtitle": "#27 by population",
+          "aliases": []
+        },
+        {
+          "id": "portland-or-28-by-population",
+          "name": "Portland, OR",
+          "subtitle": "#28 by population",
+          "aliases": []
+        },
+        {
+          "id": "memphis-tn-29-by-population",
+          "name": "Memphis, TN",
+          "subtitle": "#29 by population",
+          "aliases": []
+        },
+        {
+          "id": "baltimore-md-30-by-population",
+          "name": "Baltimore, MD",
+          "subtitle": "#30 by population",
+          "aliases": []
+        },
+        {
+          "id": "milwaukee-wi-31-by-population",
+          "name": "Milwaukee, WI",
+          "subtitle": "#31 by population",
+          "aliases": []
+        },
+        {
+          "id": "albuquerque-nm-32-by-population",
+          "name": "Albuquerque, NM",
+          "subtitle": "#32 by population",
+          "aliases": []
+        },
+        {
+          "id": "tucson-az-33-by-population",
+          "name": "Tucson, AZ",
+          "subtitle": "#33 by population",
+          "aliases": []
+        },
+        {
+          "id": "fresno-ca-34-by-population",
+          "name": "Fresno, CA",
+          "subtitle": "#34 by population",
+          "aliases": []
+        },
+        {
+          "id": "sacramento-ca-state-capital-35-by-population",
+          "name": "Sacramento, CA",
+          "subtitle": "State capital · #35 by population",
+          "aliases": []
+        },
+        {
+          "id": "atlanta-ga-state-capital-36-by-population",
+          "name": "Atlanta, GA",
+          "subtitle": "State capital · #36 by population",
+          "aliases": []
+        },
+        {
+          "id": "mesa-az-37-by-population",
+          "name": "Mesa, AZ",
+          "subtitle": "#37 by population",
+          "aliases": []
+        },
+        {
+          "id": "kansas-city-mo-38-by-population",
+          "name": "Kansas City, MO",
+          "subtitle": "#38 by population",
+          "aliases": [
+            "KC"
+          ]
+        },
+        {
+          "id": "raleigh-nc-state-capital-39-by-population",
+          "name": "Raleigh, NC",
+          "subtitle": "State capital · #39 by population",
+          "aliases": []
+        },
+        {
+          "id": "colorado-springs-co-40-by-population",
+          "name": "Colorado Springs, CO",
+          "subtitle": "#40 by population",
+          "aliases": []
+        },
+        {
+          "id": "omaha-ne-41-by-population",
+          "name": "Omaha, NE",
+          "subtitle": "#41 by population",
+          "aliases": []
+        },
+        {
+          "id": "miami-fl-42-by-population",
+          "name": "Miami, FL",
+          "subtitle": "#42 by population",
+          "aliases": []
+        },
+        {
+          "id": "virginia-beach-va-43-by-population",
+          "name": "Virginia Beach, VA",
+          "subtitle": "#43 by population",
+          "aliases": []
+        },
+        {
+          "id": "long-beach-ca-44-by-population",
+          "name": "Long Beach, CA",
+          "subtitle": "#44 by population",
+          "aliases": []
+        },
+        {
+          "id": "oakland-ca-45-by-population",
+          "name": "Oakland, CA",
+          "subtitle": "#45 by population",
+          "aliases": []
+        },
+        {
+          "id": "minneapolis-mn-46-by-population",
+          "name": "Minneapolis, MN",
+          "subtitle": "#46 by population",
+          "aliases": []
+        },
+        {
+          "id": "bakersfield-ca-47-by-population",
+          "name": "Bakersfield, CA",
+          "subtitle": "#47 by population",
+          "aliases": []
+        },
+        {
+          "id": "tulsa-ok-48-by-population",
+          "name": "Tulsa, OK",
+          "subtitle": "#48 by population",
+          "aliases": []
+        },
+        {
+          "id": "tampa-fl-49-by-population",
+          "name": "Tampa, FL",
+          "subtitle": "#49 by population",
+          "aliases": []
+        },
+        {
+          "id": "arlington-tx-50-by-population",
+          "name": "Arlington, TX",
+          "subtitle": "#50 by population",
+          "aliases": []
+        },
+        {
+          "id": "aurora-co-51-by-population",
+          "name": "Aurora, CO",
+          "subtitle": "#51 by population",
+          "aliases": []
+        },
+        {
+          "id": "wichita-ks-52-by-population",
+          "name": "Wichita, KS",
+          "subtitle": "#52 by population",
+          "aliases": []
+        },
+        {
+          "id": "cleveland-oh-53-by-population",
+          "name": "Cleveland, OH",
+          "subtitle": "#53 by population",
+          "aliases": []
+        },
+        {
+          "id": "new-orleans-la-54-by-population",
+          "name": "New Orleans, LA",
+          "subtitle": "#54 by population",
+          "aliases": [
+            "NOLA"
+          ]
+        },
+        {
+          "id": "henderson-nv-55-by-population",
+          "name": "Henderson, NV",
+          "subtitle": "#55 by population",
+          "aliases": []
+        },
+        {
+          "id": "honolulu-hi-state-capital-56-by-population",
+          "name": "Honolulu, HI",
+          "subtitle": "State capital · #56 by population",
+          "aliases": []
+        },
+        {
+          "id": "anaheim-ca-57-by-population",
+          "name": "Anaheim, CA",
+          "subtitle": "#57 by population",
+          "aliases": []
+        },
+        {
+          "id": "orlando-fl-58-by-population",
+          "name": "Orlando, FL",
+          "subtitle": "#58 by population",
+          "aliases": []
+        },
+        {
+          "id": "lexington-ky-59-by-population",
+          "name": "Lexington, KY",
+          "subtitle": "#59 by population",
+          "aliases": []
+        },
+        {
+          "id": "stockton-ca-60-by-population",
+          "name": "Stockton, CA",
+          "subtitle": "#60 by population",
+          "aliases": []
+        },
+        {
+          "id": "riverside-ca-61-by-population",
+          "name": "Riverside, CA",
+          "subtitle": "#61 by population",
+          "aliases": []
+        },
+        {
+          "id": "irvine-ca-62-by-population",
+          "name": "Irvine, CA",
+          "subtitle": "#62 by population",
+          "aliases": []
+        },
+        {
+          "id": "corpus-christi-tx-63-by-population",
+          "name": "Corpus Christi, TX",
+          "subtitle": "#63 by population",
+          "aliases": []
+        },
+        {
+          "id": "newark-nj-64-by-population",
+          "name": "Newark, NJ",
+          "subtitle": "#64 by population",
+          "aliases": []
+        },
+        {
+          "id": "santa-ana-ca-65-by-population",
+          "name": "Santa Ana, CA",
+          "subtitle": "#65 by population",
+          "aliases": []
+        },
+        {
+          "id": "cincinnati-oh-66-by-population",
+          "name": "Cincinnati, OH",
+          "subtitle": "#66 by population",
+          "aliases": []
+        },
+        {
+          "id": "pittsburgh-pa-67-by-population",
+          "name": "Pittsburgh, PA",
+          "subtitle": "#67 by population",
+          "aliases": []
+        },
+        {
+          "id": "st-paul-mn-state-capital-68-by-population",
+          "name": "St. Paul, MN",
+          "subtitle": "State capital · #68 by population",
+          "aliases": [
+            "Saint Paul"
+          ]
+        },
+        {
+          "id": "greensboro-nc-69-by-population",
+          "name": "Greensboro, NC",
+          "subtitle": "#69 by population",
+          "aliases": []
+        },
+        {
+          "id": "jersey-city-nj-70-by-population",
+          "name": "Jersey City, NJ",
+          "subtitle": "#70 by population",
+          "aliases": []
+        },
+        {
+          "id": "durham-nc-71-by-population",
+          "name": "Durham, NC",
+          "subtitle": "#71 by population",
+          "aliases": []
+        },
+        {
+          "id": "lincoln-ne-state-capital-72-by-population",
+          "name": "Lincoln, NE",
+          "subtitle": "State capital · #72 by population",
+          "aliases": []
+        },
+        {
+          "id": "north-las-vegas-nv-73-by-population",
+          "name": "North Las Vegas, NV",
+          "subtitle": "#73 by population",
+          "aliases": []
+        },
+        {
+          "id": "plano-tx-74-by-population",
+          "name": "Plano, TX",
+          "subtitle": "#74 by population",
+          "aliases": []
+        },
+        {
+          "id": "anchorage-ak-75-by-population",
+          "name": "Anchorage, AK",
+          "subtitle": "#75 by population",
+          "aliases": []
+        },
+        {
+          "id": "gilbert-az-76-by-population",
+          "name": "Gilbert, AZ",
+          "subtitle": "#76 by population",
+          "aliases": []
+        },
+        {
+          "id": "madison-wi-state-capital-77-by-population",
+          "name": "Madison, WI",
+          "subtitle": "State capital · #77 by population",
+          "aliases": []
+        },
+        {
+          "id": "reno-nv-78-by-population",
+          "name": "Reno, NV",
+          "subtitle": "#78 by population",
+          "aliases": []
+        },
+        {
+          "id": "chandler-az-79-by-population",
+          "name": "Chandler, AZ",
+          "subtitle": "#79 by population",
+          "aliases": []
+        },
+        {
+          "id": "st-louis-mo-80-by-population",
+          "name": "St. Louis, MO",
+          "subtitle": "#80 by population",
+          "aliases": [
+            "Saint Louis"
+          ]
+        },
+        {
+          "id": "chula-vista-ca-81-by-population",
+          "name": "Chula Vista, CA",
+          "subtitle": "#81 by population",
+          "aliases": []
+        },
+        {
+          "id": "buffalo-ny-82-by-population",
+          "name": "Buffalo, NY",
+          "subtitle": "#82 by population",
+          "aliases": []
+        },
+        {
+          "id": "fort-wayne-in-83-by-population",
+          "name": "Fort Wayne, IN",
+          "subtitle": "#83 by population",
+          "aliases": [
+            "Ft. Wayne"
+          ]
+        },
+        {
+          "id": "lubbock-tx-84-by-population",
+          "name": "Lubbock, TX",
+          "subtitle": "#84 by population",
+          "aliases": []
+        },
+        {
+          "id": "st-petersburg-fl-85-by-population",
+          "name": "St. Petersburg, FL",
+          "subtitle": "#85 by population",
+          "aliases": [
+            "Saint Petersburg"
+          ]
+        },
+        {
+          "id": "toledo-oh-86-by-population",
+          "name": "Toledo, OH",
+          "subtitle": "#86 by population",
+          "aliases": []
+        },
+        {
+          "id": "laredo-tx-87-by-population",
+          "name": "Laredo, TX",
+          "subtitle": "#87 by population",
+          "aliases": []
+        },
+        {
+          "id": "port-st-lucie-fl-88-by-population",
+          "name": "Port St. Lucie, FL",
+          "subtitle": "#88 by population",
+          "aliases": [
+            "Port Saint Lucie"
+          ]
+        },
+        {
+          "id": "glendale-az-89-by-population",
+          "name": "Glendale, AZ",
+          "subtitle": "#89 by population",
+          "aliases": []
+        },
+        {
+          "id": "irving-tx-90-by-population",
+          "name": "Irving, TX",
+          "subtitle": "#90 by population",
+          "aliases": []
+        },
+        {
+          "id": "winston-salem-nc-91-by-population",
+          "name": "Winston-Salem, NC",
+          "subtitle": "#91 by population",
+          "aliases": []
+        },
+        {
+          "id": "chesapeake-va-92-by-population",
+          "name": "Chesapeake, VA",
+          "subtitle": "#92 by population",
+          "aliases": []
+        },
+        {
+          "id": "garland-tx-93-by-population",
+          "name": "Garland, TX",
+          "subtitle": "#93 by population",
+          "aliases": []
+        },
+        {
+          "id": "scottsdale-az-94-by-population",
+          "name": "Scottsdale, AZ",
+          "subtitle": "#94 by population",
+          "aliases": []
+        },
+        {
+          "id": "boise-id-state-capital-95-by-population",
+          "name": "Boise, ID",
+          "subtitle": "State capital · #95 by population",
+          "aliases": []
+        },
+        {
+          "id": "hialeah-fl-96-by-population",
+          "name": "Hialeah, FL",
+          "subtitle": "#96 by population",
+          "aliases": []
+        },
+        {
+          "id": "frisco-tx-97-by-population",
+          "name": "Frisco, TX",
+          "subtitle": "#97 by population",
+          "aliases": []
+        },
+        {
+          "id": "richmond-va-state-capital-98-by-population",
+          "name": "Richmond, VA",
+          "subtitle": "State capital · #98 by population",
+          "aliases": []
+        },
+        {
+          "id": "cape-coral-fl-99-by-population",
+          "name": "Cape Coral, FL",
+          "subtitle": "#99 by population",
+          "aliases": []
+        },
+        {
+          "id": "norfolk-va-100-by-population",
+          "name": "Norfolk, VA",
+          "subtitle": "#100 by population",
+          "aliases": []
+        },
+        {
+          "id": "albany-ny-state-capital",
+          "name": "Albany, NY",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "annapolis-md-state-capital",
+          "name": "Annapolis, MD",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "augusta-me-state-capital",
+          "name": "Augusta, ME",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "baton-rouge-la-state-capital",
+          "name": "Baton Rouge, LA",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "bismarck-nd-state-capital",
+          "name": "Bismarck, ND",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "carson-city-nv-state-capital",
+          "name": "Carson City, NV",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "charleston-wv-state-capital",
+          "name": "Charleston, WV",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "cheyenne-wy-state-capital",
+          "name": "Cheyenne, WY",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "columbia-sc-state-capital",
+          "name": "Columbia, SC",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "concord-nh-state-capital",
+          "name": "Concord, NH",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "des-moines-ia-state-capital",
+          "name": "Des Moines, IA",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "dover-de-state-capital",
+          "name": "Dover, DE",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "frankfort-ky-state-capital",
+          "name": "Frankfort, KY",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "harrisburg-pa-state-capital",
+          "name": "Harrisburg, PA",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "hartford-ct-state-capital",
+          "name": "Hartford, CT",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "helena-mt-state-capital",
+          "name": "Helena, MT",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "jackson-ms-state-capital",
+          "name": "Jackson, MS",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "jefferson-city-mo-state-capital",
+          "name": "Jefferson City, MO",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "juneau-ak-state-capital",
+          "name": "Juneau, AK",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "lansing-mi-state-capital",
+          "name": "Lansing, MI",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "little-rock-ar-state-capital",
+          "name": "Little Rock, AR",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "montgomery-al-state-capital",
+          "name": "Montgomery, AL",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "montpelier-vt-state-capital",
+          "name": "Montpelier, VT",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "olympia-wa-state-capital",
+          "name": "Olympia, WA",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "pierre-sd-state-capital",
+          "name": "Pierre, SD",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "providence-ri-state-capital",
+          "name": "Providence, RI",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "salem-or-state-capital",
+          "name": "Salem, OR",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "salt-lake-city-ut-state-capital",
+          "name": "Salt Lake City, UT",
+          "subtitle": "State capital",
+          "aliases": [
+            "SLC",
+            "Salt Lake"
+          ]
+        },
+        {
+          "id": "santa-fe-nm-state-capital",
+          "name": "Santa Fe, NM",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "springfield-il-state-capital",
+          "name": "Springfield, IL",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "tallahassee-fl-state-capital",
+          "name": "Tallahassee, FL",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "topeka-ks-state-capital",
+          "name": "Topeka, KS",
+          "subtitle": "State capital",
+          "aliases": []
+        },
+        {
+          "id": "trenton-nj-state-capital",
+          "name": "Trenton, NJ",
+          "subtitle": "State capital",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": "christmas-movies",
+      "title": "Christmas Movies",
+      "emoji": "🎄",
+      "candidates": [
+        {
+          "id": "babes-in-toyland-1934-feature",
+          "name": "Babes in Toyland",
+          "subtitle": "1934 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-shop-around-the-corner-1940-feature",
+          "name": "The Shop Around the Corner",
+          "subtitle": "1940 · feature",
+          "aliases": []
+        },
+        {
+          "id": "holiday-inn-1942-feature",
+          "name": "Holiday Inn",
+          "subtitle": "1942 · feature",
+          "aliases": []
+        },
+        {
+          "id": "meet-me-in-st-louis-1944-feature",
+          "name": "Meet Me in St. Louis",
+          "subtitle": "1944 · feature",
+          "aliases": []
+        },
+        {
+          "id": "christmas-in-connecticut-1945-feature",
+          "name": "Christmas in Connecticut",
+          "subtitle": "1945 · feature",
+          "aliases": []
+        },
+        {
+          "id": "it-s-a-wonderful-life-1946-feature",
+          "name": "It's a Wonderful Life",
+          "subtitle": "1946 · feature",
+          "aliases": [
+            "Wonderful Life"
+          ]
+        },
+        {
+          "id": "miracle-on-34th-street-1947-feature",
+          "name": "Miracle on 34th Street",
+          "subtitle": "1947 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-bishop-s-wife-1947-feature",
+          "name": "The Bishop's Wife",
+          "subtitle": "1947 · feature",
+          "aliases": []
+        },
+        {
+          "id": "a-christmas-carol-1951-feature",
+          "name": "A Christmas Carol",
+          "subtitle": "1951 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-lemon-drop-kid-1951-feature",
+          "name": "The Lemon Drop Kid",
+          "subtitle": "1951 · feature",
+          "aliases": []
+        },
+        {
+          "id": "white-christmas-1954-feature",
+          "name": "White Christmas",
+          "subtitle": "1954 · feature",
+          "aliases": []
+        },
+        {
+          "id": "we-re-no-angels-1955-feature",
+          "name": "We're No Angels",
+          "subtitle": "1955 · feature",
+          "aliases": []
+        },
+        {
+          "id": "rudolph-the-red-nosed-reindeer-1964-tv-special",
+          "name": "Rudolph the Red-Nosed Reindeer",
+          "subtitle": "1964 · TV special",
+          "aliases": [
+            "Rudolph"
+          ]
+        },
+        {
+          "id": "a-charlie-brown-christmas-1965-tv-special",
+          "name": "A Charlie Brown Christmas",
+          "subtitle": "1965 · TV special",
+          "aliases": [
+            "Charlie Brown"
+          ]
+        },
+        {
+          "id": "how-the-grinch-stole-christmas-1966-tv-special",
+          "name": "How the Grinch Stole Christmas!",
+          "subtitle": "1966 · TV special",
+          "aliases": [
+            "The Grinch",
+            "Grinch"
+          ]
+        },
+        {
+          "id": "the-little-drummer-boy-1968-tv-special",
+          "name": "The Little Drummer Boy",
+          "subtitle": "1968 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "frosty-the-snowman-1969-tv-special",
+          "name": "Frosty the Snowman",
+          "subtitle": "1969 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "santa-claus-is-comin-to-town-1970-tv-special",
+          "name": "Santa Claus Is Comin' to Town",
+          "subtitle": "1970 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "the-year-without-a-santa-claus-1974-tv-special",
+          "name": "The Year Without a Santa Claus",
+          "subtitle": "1974 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "twas-the-night-before-christmas-1974-tv-special",
+          "name": "'Twas the Night Before Christmas",
+          "subtitle": "1974 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "black-christmas-1974-feature",
+          "name": "Black Christmas",
+          "subtitle": "1974 · feature",
+          "aliases": []
+        },
+        {
+          "id": "frosty-s-winter-wonderland-1976-tv-special",
+          "name": "Frosty's Winter Wonderland",
+          "subtitle": "1976 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "emmet-otter-s-jug-band-christmas-1977-tv-special",
+          "name": "Emmet Otter's Jug-Band Christmas",
+          "subtitle": "1977 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "the-gathering-1977-tv-movie",
+          "name": "The Gathering",
+          "subtitle": "1977 · TV movie",
+          "aliases": []
+        },
+        {
+          "id": "an-american-christmas-carol-1979-tv-movie",
+          "name": "An American Christmas Carol",
+          "subtitle": "1979 · TV movie",
+          "aliases": []
+        },
+        {
+          "id": "jack-frost-1979-tv-special",
+          "name": "Jack Frost",
+          "subtitle": "1979 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "christmas-evil-1980-feature",
+          "name": "Christmas Evil",
+          "subtitle": "1980 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-snowman-1982-tv-special",
+          "name": "The Snowman",
+          "subtitle": "1982 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "a-christmas-story-1983-feature",
+          "name": "A Christmas Story",
+          "subtitle": "1983 · feature",
+          "aliases": []
+        },
+        {
+          "id": "trading-places-1983-feature",
+          "name": "Trading Places",
+          "subtitle": "1983 · feature",
+          "aliases": []
+        },
+        {
+          "id": "mickey-s-christmas-carol-1983-tv-special",
+          "name": "Mickey's Christmas Carol",
+          "subtitle": "1983 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "the-best-christmas-pageant-ever-1983-tv-movie",
+          "name": "The Best Christmas Pageant Ever",
+          "subtitle": "1983 · TV movie",
+          "aliases": []
+        },
+        {
+          "id": "gremlins-1984-feature",
+          "name": "Gremlins",
+          "subtitle": "1984 · feature",
+          "aliases": []
+        },
+        {
+          "id": "silent-night-deadly-night-1984-feature",
+          "name": "Silent Night, Deadly Night",
+          "subtitle": "1984 · feature",
+          "aliases": []
+        },
+        {
+          "id": "one-magic-christmas-1985-feature",
+          "name": "One Magic Christmas",
+          "subtitle": "1985 · feature",
+          "aliases": []
+        },
+        {
+          "id": "santa-claus-the-movie-1985-feature",
+          "name": "Santa Claus: The Movie",
+          "subtitle": "1985 · feature",
+          "aliases": []
+        },
+        {
+          "id": "a-garfield-christmas-1987-tv-special",
+          "name": "A Garfield Christmas",
+          "subtitle": "1987 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "lethal-weapon-1987-feature",
+          "name": "Lethal Weapon",
+          "subtitle": "1987 · feature",
+          "aliases": []
+        },
+        {
+          "id": "die-hard-1988-feature",
+          "name": "Die Hard",
+          "subtitle": "1988 · feature",
+          "aliases": []
+        },
+        {
+          "id": "scrooged-1988-feature",
+          "name": "Scrooged",
+          "subtitle": "1988 · feature",
+          "aliases": []
+        },
+        {
+          "id": "ernest-saves-christmas-1988-feature",
+          "name": "Ernest Saves Christmas",
+          "subtitle": "1988 · feature",
+          "aliases": []
+        },
+        {
+          "id": "national-lampoon-s-christmas-vacation-1989-feature",
+          "name": "National Lampoon's Christmas Vacation",
+          "subtitle": "1989 · feature",
+          "aliases": [
+            "Christmas Vacation"
+          ]
+        },
+        {
+          "id": "prancer-1989-feature",
+          "name": "Prancer",
+          "subtitle": "1989 · feature",
+          "aliases": []
+        },
+        {
+          "id": "home-alone-1990-feature",
+          "name": "Home Alone",
+          "subtitle": "1990 · feature",
+          "aliases": []
+        },
+        {
+          "id": "edward-scissorhands-1990-feature",
+          "name": "Edward Scissorhands",
+          "subtitle": "1990 · feature",
+          "aliases": []
+        },
+        {
+          "id": "die-hard-2-1990-feature",
+          "name": "Die Hard 2",
+          "subtitle": "1990 · feature",
+          "aliases": []
+        },
+        {
+          "id": "all-i-want-for-christmas-1991-feature",
+          "name": "All I Want for Christmas",
+          "subtitle": "1991 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-muppet-christmas-carol-1992-feature",
+          "name": "The Muppet Christmas Carol",
+          "subtitle": "1992 · feature",
+          "aliases": []
+        },
+        {
+          "id": "home-alone-2-lost-in-new-york-1992-feature",
+          "name": "Home Alone 2: Lost in New York",
+          "subtitle": "1992 · feature",
+          "aliases": []
+        },
+        {
+          "id": "batman-returns-1992-feature",
+          "name": "Batman Returns",
+          "subtitle": "1992 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-nightmare-before-christmas-1993-feature",
+          "name": "The Nightmare Before Christmas",
+          "subtitle": "1993 · feature",
+          "aliases": [
+            "Nightmare Before Christmas"
+          ]
+        },
+        {
+          "id": "the-santa-clause-1994-feature",
+          "name": "The Santa Clause",
+          "subtitle": "1994 · feature",
+          "aliases": []
+        },
+        {
+          "id": "miracle-on-34th-street-1994-feature",
+          "name": "Miracle on 34th Street",
+          "subtitle": "1994 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-ref-1994-feature",
+          "name": "The Ref",
+          "subtitle": "1994 · feature",
+          "aliases": []
+        },
+        {
+          "id": "mixed-nuts-1994-feature",
+          "name": "Mixed Nuts",
+          "subtitle": "1994 · feature",
+          "aliases": []
+        },
+        {
+          "id": "while-you-were-sleeping-1995-feature",
+          "name": "While You Were Sleeping",
+          "subtitle": "1995 · feature",
+          "aliases": []
+        },
+        {
+          "id": "jingle-all-the-way-1996-feature",
+          "name": "Jingle All the Way",
+          "subtitle": "1996 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-preacher-s-wife-1996-feature",
+          "name": "The Preacher's Wife",
+          "subtitle": "1996 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-long-kiss-goodnight-1996-feature",
+          "name": "The Long Kiss Goodnight",
+          "subtitle": "1996 · feature",
+          "aliases": []
+        },
+        {
+          "id": "beauty-and-the-beast-the-enchanted-christmas-1997-feature",
+          "name": "Beauty and the Beast: The Enchanted Christmas",
+          "subtitle": "1997 · feature",
+          "aliases": []
+        },
+        {
+          "id": "annabelle-s-wish-1997-feature",
+          "name": "Annabelle's Wish",
+          "subtitle": "1997 · feature",
+          "aliases": []
+        },
+        {
+          "id": "jack-frost-1998-feature",
+          "name": "Jack Frost",
+          "subtitle": "1998 · feature",
+          "aliases": []
+        },
+        {
+          "id": "i-ll-be-home-for-christmas-1998-feature",
+          "name": "I'll Be Home for Christmas",
+          "subtitle": "1998 · feature",
+          "aliases": []
+        },
+        {
+          "id": "mickey-s-once-upon-a-christmas-1999-feature",
+          "name": "Mickey's Once Upon a Christmas",
+          "subtitle": "1999 · feature",
+          "aliases": []
+        },
+        {
+          "id": "olive-the-other-reindeer-1999-tv-special",
+          "name": "Olive, the Other Reindeer",
+          "subtitle": "1999 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "eyes-wide-shut-1999-feature",
+          "name": "Eyes Wide Shut",
+          "subtitle": "1999 · feature",
+          "aliases": []
+        },
+        {
+          "id": "how-the-grinch-stole-christmas-2000-feature",
+          "name": "How the Grinch Stole Christmas",
+          "subtitle": "2000 · feature",
+          "aliases": [
+            "The Grinch",
+            "Grinch"
+          ]
+        },
+        {
+          "id": "grandma-got-run-over-by-a-reindeer-2000-tv-special",
+          "name": "Grandma Got Run Over by a Reindeer",
+          "subtitle": "2000 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "serendipity-2001-feature",
+          "name": "Serendipity",
+          "subtitle": "2001 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-santa-clause-2-2002-feature",
+          "name": "The Santa Clause 2",
+          "subtitle": "2002 · feature",
+          "aliases": []
+        },
+        {
+          "id": "elf-2003-feature",
+          "name": "Elf",
+          "subtitle": "2003 · feature",
+          "aliases": []
+        },
+        {
+          "id": "love-actually-2003-feature",
+          "name": "Love Actually",
+          "subtitle": "2003 · feature",
+          "aliases": []
+        },
+        {
+          "id": "bad-santa-2003-feature",
+          "name": "Bad Santa",
+          "subtitle": "2003 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-polar-express-2004-feature",
+          "name": "The Polar Express",
+          "subtitle": "2004 · feature",
+          "aliases": []
+        },
+        {
+          "id": "christmas-with-the-kranks-2004-feature",
+          "name": "Christmas with the Kranks",
+          "subtitle": "2004 · feature",
+          "aliases": []
+        },
+        {
+          "id": "surviving-christmas-2004-feature",
+          "name": "Surviving Christmas",
+          "subtitle": "2004 · feature",
+          "aliases": []
+        },
+        {
+          "id": "mickey-s-twice-upon-a-christmas-2004-feature",
+          "name": "Mickey's Twice Upon a Christmas",
+          "subtitle": "2004 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-family-stone-2005-feature",
+          "name": "The Family Stone",
+          "subtitle": "2005 · feature",
+          "aliases": []
+        },
+        {
+          "id": "just-friends-2005-feature",
+          "name": "Just Friends",
+          "subtitle": "2005 · feature",
+          "aliases": []
+        },
+        {
+          "id": "kiss-kiss-bang-bang-2005-feature",
+          "name": "Kiss Kiss Bang Bang",
+          "subtitle": "2005 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-holiday-2006-feature",
+          "name": "The Holiday",
+          "subtitle": "2006 · feature",
+          "aliases": []
+        },
+        {
+          "id": "deck-the-halls-2006-feature",
+          "name": "Deck the Halls",
+          "subtitle": "2006 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-santa-clause-3-2006-feature",
+          "name": "The Santa Clause 3",
+          "subtitle": "2006 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-christmas-card-2006-tv-movie",
+          "name": "The Christmas Card",
+          "subtitle": "2006 · TV movie",
+          "aliases": []
+        },
+        {
+          "id": "fred-claus-2007-feature",
+          "name": "Fred Claus",
+          "subtitle": "2007 · feature",
+          "aliases": []
+        },
+        {
+          "id": "this-christmas-2007-feature",
+          "name": "This Christmas",
+          "subtitle": "2007 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-perfect-holiday-2007-feature",
+          "name": "The Perfect Holiday",
+          "subtitle": "2007 · feature",
+          "aliases": []
+        },
+        {
+          "id": "shrek-the-halls-2007-tv-special",
+          "name": "Shrek the Halls",
+          "subtitle": "2007 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "holiday-in-handcuffs-2007-tv-movie",
+          "name": "Holiday in Handcuffs",
+          "subtitle": "2007 · TV movie",
+          "aliases": []
+        },
+        {
+          "id": "four-christmases-2008-feature",
+          "name": "Four Christmases",
+          "subtitle": "2008 · feature",
+          "aliases": []
+        },
+        {
+          "id": "nothing-like-the-holidays-2008-feature",
+          "name": "Nothing Like the Holidays",
+          "subtitle": "2008 · feature",
+          "aliases": []
+        },
+        {
+          "id": "a-christmas-carol-2009-feature",
+          "name": "A Christmas Carol",
+          "subtitle": "2009 · feature",
+          "aliases": []
+        },
+        {
+          "id": "prep-landing-2009-tv-special",
+          "name": "Prep & Landing",
+          "subtitle": "2009 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "arthur-christmas-2011-feature",
+          "name": "Arthur Christmas",
+          "subtitle": "2011 · feature",
+          "aliases": []
+        },
+        {
+          "id": "12-dates-of-christmas-2011-tv-movie",
+          "name": "12 Dates of Christmas",
+          "subtitle": "2011 · TV movie",
+          "aliases": []
+        },
+        {
+          "id": "the-best-man-holiday-2013-feature",
+          "name": "The Best Man Holiday",
+          "subtitle": "2013 · feature",
+          "aliases": []
+        },
+        {
+          "id": "iron-man-3-2013-feature",
+          "name": "Iron Man 3",
+          "subtitle": "2013 · feature",
+          "aliases": []
+        },
+        {
+          "id": "toy-story-that-time-forgot-2014-tv-special",
+          "name": "Toy Story That Time Forgot",
+          "subtitle": "2014 · TV special",
+          "aliases": []
+        },
+        {
+          "id": "get-santa-2014-feature",
+          "name": "Get Santa",
+          "subtitle": "2014 · feature",
+          "aliases": []
+        },
+        {
+          "id": "krampus-2015-feature",
+          "name": "Krampus",
+          "subtitle": "2015 · feature",
+          "aliases": []
+        },
+        {
+          "id": "carol-2015-feature",
+          "name": "Carol",
+          "subtitle": "2015 · feature",
+          "aliases": []
+        },
+        {
+          "id": "tangerine-2015-feature",
+          "name": "Tangerine",
+          "subtitle": "2015 · feature",
+          "aliases": []
+        },
+        {
+          "id": "almost-christmas-2016-feature",
+          "name": "Almost Christmas",
+          "subtitle": "2016 · feature",
+          "aliases": []
+        },
+        {
+          "id": "bad-santa-2-2016-feature",
+          "name": "Bad Santa 2",
+          "subtitle": "2016 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-man-who-invented-christmas-2017-feature",
+          "name": "The Man Who Invented Christmas",
+          "subtitle": "2017 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-star-2017-feature",
+          "name": "The Star",
+          "subtitle": "2017 · feature",
+          "aliases": []
+        },
+        {
+          "id": "a-christmas-prince-2017-feature",
+          "name": "A Christmas Prince",
+          "subtitle": "2017 · feature",
+          "aliases": []
+        },
+        {
+          "id": "christmas-inheritance-2017-feature",
+          "name": "Christmas Inheritance",
+          "subtitle": "2017 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-christmas-chronicles-2018-feature",
+          "name": "The Christmas Chronicles",
+          "subtitle": "2018 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-grinch-2018-feature",
+          "name": "The Grinch",
+          "subtitle": "2018 · feature",
+          "aliases": [
+            "Grinch"
+          ]
+        },
+        {
+          "id": "the-princess-switch-2018-feature",
+          "name": "The Princess Switch",
+          "subtitle": "2018 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-nutcracker-and-the-four-realms-2018-feature",
+          "name": "The Nutcracker and the Four Realms",
+          "subtitle": "2018 · feature",
+          "aliases": []
+        },
+        {
+          "id": "klaus-2019-feature",
+          "name": "Klaus",
+          "subtitle": "2019 · feature",
+          "aliases": []
+        },
+        {
+          "id": "last-christmas-2019-feature",
+          "name": "Last Christmas",
+          "subtitle": "2019 · feature",
+          "aliases": []
+        },
+        {
+          "id": "noelle-2019-feature",
+          "name": "Noelle",
+          "subtitle": "2019 · feature",
+          "aliases": []
+        },
+        {
+          "id": "let-it-snow-2019-feature",
+          "name": "Let It Snow",
+          "subtitle": "2019 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-knight-before-christmas-2019-feature",
+          "name": "The Knight Before Christmas",
+          "subtitle": "2019 · feature",
+          "aliases": []
+        },
+        {
+          "id": "shazam-2019-feature",
+          "name": "Shazam!",
+          "subtitle": "2019 · feature",
+          "aliases": []
+        },
+        {
+          "id": "happiest-season-2020-feature",
+          "name": "Happiest Season",
+          "subtitle": "2020 · feature",
+          "aliases": []
+        },
+        {
+          "id": "holidate-2020-feature",
+          "name": "Holidate",
+          "subtitle": "2020 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-christmas-chronicles-2-2020-feature",
+          "name": "The Christmas Chronicles 2",
+          "subtitle": "2020 · feature",
+          "aliases": []
+        },
+        {
+          "id": "godmothered-2020-feature",
+          "name": "Godmothered",
+          "subtitle": "2020 · feature",
+          "aliases": []
+        },
+        {
+          "id": "operation-christmas-drop-2020-feature",
+          "name": "Operation Christmas Drop",
+          "subtitle": "2020 · feature",
+          "aliases": []
+        },
+        {
+          "id": "single-all-the-way-2021-feature",
+          "name": "Single All the Way",
+          "subtitle": "2021 · feature",
+          "aliases": []
+        },
+        {
+          "id": "love-hard-2021-feature",
+          "name": "Love Hard",
+          "subtitle": "2021 · feature",
+          "aliases": []
+        },
+        {
+          "id": "a-castle-for-christmas-2021-feature",
+          "name": "A Castle for Christmas",
+          "subtitle": "2021 · feature",
+          "aliases": []
+        },
+        {
+          "id": "spirited-2022-feature",
+          "name": "Spirited",
+          "subtitle": "2022 · feature",
+          "aliases": []
+        },
+        {
+          "id": "violent-night-2022-feature",
+          "name": "Violent Night",
+          "subtitle": "2022 · feature",
+          "aliases": []
+        },
+        {
+          "id": "falling-for-christmas-2022-feature",
+          "name": "Falling for Christmas",
+          "subtitle": "2022 · feature",
+          "aliases": []
+        },
+        {
+          "id": "a-christmas-story-christmas-2022-feature",
+          "name": "A Christmas Story Christmas",
+          "subtitle": "2022 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-noel-diary-2022-feature",
+          "name": "The Noel Diary",
+          "subtitle": "2022 · feature",
+          "aliases": []
+        },
+        {
+          "id": "scrooge-a-christmas-carol-2022-feature",
+          "name": "Scrooge: A Christmas Carol",
+          "subtitle": "2022 · feature",
+          "aliases": []
+        },
+        {
+          "id": "your-christmas-or-mine-2022-feature",
+          "name": "Your Christmas or Mine?",
+          "subtitle": "2022 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-holdovers-2023-feature",
+          "name": "The Holdovers",
+          "subtitle": "2023 · feature",
+          "aliases": []
+        },
+        {
+          "id": "candy-cane-lane-2023-feature",
+          "name": "Candy Cane Lane",
+          "subtitle": "2023 · feature",
+          "aliases": []
+        },
+        {
+          "id": "family-switch-2023-feature",
+          "name": "Family Switch",
+          "subtitle": "2023 · feature",
+          "aliases": []
+        },
+        {
+          "id": "genie-2023-feature",
+          "name": "Genie",
+          "subtitle": "2023 · feature",
+          "aliases": []
+        },
+        {
+          "id": "red-one-2024-feature",
+          "name": "Red One",
+          "subtitle": "2024 · feature",
+          "aliases": []
+        },
+        {
+          "id": "dear-santa-2024-feature",
+          "name": "Dear Santa",
+          "subtitle": "2024 · feature",
+          "aliases": []
+        },
+        {
+          "id": "that-christmas-2024-feature",
+          "name": "That Christmas",
+          "subtitle": "2024 · feature",
+          "aliases": []
+        },
+        {
+          "id": "the-best-christmas-pageant-ever-2024-feature",
+          "name": "The Best Christmas Pageant Ever",
+          "subtitle": "2024 · feature",
+          "aliases": []
+        },
+        {
+          "id": "our-little-secret-2024-feature",
+          "name": "Our Little Secret",
+          "subtitle": "2024 · feature",
+          "aliases": []
+        },
+        {
+          "id": "hot-frosty-2024-feature",
+          "name": "Hot Frosty",
+          "subtitle": "2024 · feature",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": "us-first-ladies",
+      "title": "U.S. First Ladies",
+      "emoji": "🌸",
+      "candidates": [
+        {
+          "id": "martha-washington-george-washington-1789-1797",
+          "name": "Martha Washington",
+          "subtitle": "George Washington · 1789–1797",
+          "aliases": []
+        },
+        {
+          "id": "abigail-adams-john-adams-1797-1801",
+          "name": "Abigail Adams",
+          "subtitle": "John Adams · 1797–1801",
+          "aliases": []
+        },
+        {
+          "id": "martha-jefferson-thomas-jefferson-died-1782",
+          "name": "Martha Jefferson",
+          "subtitle": "Thomas Jefferson · died 1782",
+          "aliases": [
+            "Martha Wayles Jefferson"
+          ]
+        },
+        {
+          "id": "martha-randolph-thomas-jefferson-1801-1809-acting",
+          "name": "Martha Randolph",
+          "subtitle": "Thomas Jefferson · 1801–1809 · acting",
+          "aliases": []
+        },
+        {
+          "id": "dolley-madison-james-madison-1809-1817",
+          "name": "Dolley Madison",
+          "subtitle": "James Madison · 1809–1817",
+          "aliases": [
+            "Dolly Madison"
+          ]
+        },
+        {
+          "id": "elizabeth-monroe-james-monroe-1817-1825",
+          "name": "Elizabeth Monroe",
+          "subtitle": "James Monroe · 1817–1825",
+          "aliases": []
+        },
+        {
+          "id": "louisa-adams-john-quincy-adams-1825-1829",
+          "name": "Louisa Adams",
+          "subtitle": "John Quincy Adams · 1825–1829",
+          "aliases": [
+            "Louisa Catherine Adams"
+          ]
+        },
+        {
+          "id": "rachel-jackson-andrew-jackson-died-1828",
+          "name": "Rachel Jackson",
+          "subtitle": "Andrew Jackson · died 1828",
+          "aliases": []
+        },
+        {
+          "id": "emily-donelson-andrew-jackson-1829-1834-acting",
+          "name": "Emily Donelson",
+          "subtitle": "Andrew Jackson · 1829–1834 · acting",
+          "aliases": []
+        },
+        {
+          "id": "sarah-jackson-andrew-jackson-1834-1837-acting",
+          "name": "Sarah Jackson",
+          "subtitle": "Andrew Jackson · 1834–1837 · acting",
+          "aliases": []
+        },
+        {
+          "id": "hannah-van-buren-martin-van-buren-died-1819",
+          "name": "Hannah Van Buren",
+          "subtitle": "Martin Van Buren · died 1819",
+          "aliases": []
+        },
+        {
+          "id": "angelica-van-buren-martin-van-buren-1838-1841-acting",
+          "name": "Angelica Van Buren",
+          "subtitle": "Martin Van Buren · 1838–1841 · acting",
+          "aliases": [
+            "Sarah Van Buren"
+          ]
+        },
+        {
+          "id": "anna-harrison-william-henry-harrison-1841",
+          "name": "Anna Harrison",
+          "subtitle": "William Henry Harrison · 1841",
+          "aliases": []
+        },
+        {
+          "id": "jane-harrison-william-henry-harrison-1841-acting",
+          "name": "Jane Harrison",
+          "subtitle": "William Henry Harrison · 1841 · acting",
+          "aliases": []
+        },
+        {
+          "id": "letitia-tyler-john-tyler-1841-1842",
+          "name": "Letitia Tyler",
+          "subtitle": "John Tyler · 1841–1842",
+          "aliases": []
+        },
+        {
+          "id": "priscilla-tyler-john-tyler-1842-1844-acting",
+          "name": "Priscilla Tyler",
+          "subtitle": "John Tyler · 1842–1844 · acting",
+          "aliases": []
+        },
+        {
+          "id": "julia-tyler-john-tyler-1844-1845",
+          "name": "Julia Tyler",
+          "subtitle": "John Tyler · 1844–1845",
+          "aliases": [
+            "Julia Gardiner Tyler"
+          ]
+        },
+        {
+          "id": "sarah-polk-james-k-polk-1845-1849",
+          "name": "Sarah Polk",
+          "subtitle": "James K. Polk · 1845–1849",
+          "aliases": [
+            "Sarah Childress Polk"
+          ]
+        },
+        {
+          "id": "margaret-taylor-zachary-taylor-1849-1850",
+          "name": "Margaret Taylor",
+          "subtitle": "Zachary Taylor · 1849–1850",
+          "aliases": [
+            "Peggy Taylor"
+          ]
+        },
+        {
+          "id": "abigail-fillmore-millard-fillmore-1850-1853",
+          "name": "Abigail Fillmore",
+          "subtitle": "Millard Fillmore · 1850–1853",
+          "aliases": []
+        },
+        {
+          "id": "jane-pierce-franklin-pierce-1853-1857",
+          "name": "Jane Pierce",
+          "subtitle": "Franklin Pierce · 1853–1857",
+          "aliases": []
+        },
+        {
+          "id": "harriet-lane-james-buchanan-1857-1861",
+          "name": "Harriet Lane",
+          "subtitle": "James Buchanan · 1857–1861",
+          "aliases": []
+        },
+        {
+          "id": "mary-lincoln-abraham-lincoln-1861-1865",
+          "name": "Mary Lincoln",
+          "subtitle": "Abraham Lincoln · 1861–1865",
+          "aliases": [
+            "Mary Todd Lincoln"
+          ]
+        },
+        {
+          "id": "eliza-johnson-andrew-johnson-1865-1869",
+          "name": "Eliza Johnson",
+          "subtitle": "Andrew Johnson · 1865–1869",
+          "aliases": []
+        },
+        {
+          "id": "julia-grant-ulysses-s-grant-1869-1877",
+          "name": "Julia Grant",
+          "subtitle": "Ulysses S. Grant · 1869–1877",
+          "aliases": []
+        },
+        {
+          "id": "lucy-hayes-rutherford-b-hayes-1877-1881",
+          "name": "Lucy Hayes",
+          "subtitle": "Rutherford B. Hayes · 1877–1881",
+          "aliases": []
+        },
+        {
+          "id": "lucretia-garfield-james-a-garfield-1881",
+          "name": "Lucretia Garfield",
+          "subtitle": "James A. Garfield · 1881",
+          "aliases": []
+        },
+        {
+          "id": "nell-arthur-chester-a-arthur-died-1880",
+          "name": "Nell Arthur",
+          "subtitle": "Chester A. Arthur · died 1880",
+          "aliases": [
+            "Ellen Arthur",
+            "Ellen Herndon Arthur"
+          ]
+        },
+        {
+          "id": "mary-mcelroy-chester-a-arthur-1881-1885-acting",
+          "name": "Mary McElroy",
+          "subtitle": "Chester A. Arthur · 1881–1885 · acting",
+          "aliases": [
+            "Mary Arthur McElroy"
+          ]
+        },
+        {
+          "id": "rose-cleveland-grover-cleveland-1885-1886-acting",
+          "name": "Rose Cleveland",
+          "subtitle": "Grover Cleveland · 1885–1886 · acting",
+          "aliases": []
+        },
+        {
+          "id": "frances-cleveland-grover-cleveland-1886-1889-1893-1897",
+          "name": "Frances Cleveland",
+          "subtitle": "Grover Cleveland · 1886–1889, 1893–1897",
+          "aliases": [
+            "Frances Folsom Cleveland"
+          ]
+        },
+        {
+          "id": "caroline-harrison-benjamin-harrison-1889-1892",
+          "name": "Caroline Harrison",
+          "subtitle": "Benjamin Harrison · 1889–1892",
+          "aliases": []
+        },
+        {
+          "id": "mary-harrison-mckee-benjamin-harrison-1892-1893-acting",
+          "name": "Mary Harrison McKee",
+          "subtitle": "Benjamin Harrison · 1892–1893 · acting",
+          "aliases": [
+            "Mary McKee"
+          ]
+        },
+        {
+          "id": "ida-mckinley-william-mckinley-1897-1901",
+          "name": "Ida McKinley",
+          "subtitle": "William McKinley · 1897–1901",
+          "aliases": []
+        },
+        {
+          "id": "edith-roosevelt-theodore-roosevelt-1901-1909",
+          "name": "Edith Roosevelt",
+          "subtitle": "Theodore Roosevelt · 1901–1909",
+          "aliases": [
+            "Edith Carow Roosevelt"
+          ]
+        },
+        {
+          "id": "helen-taft-william-howard-taft-1909-1913",
+          "name": "Helen Taft",
+          "subtitle": "William Howard Taft · 1909–1913",
+          "aliases": [
+            "Nellie Taft"
+          ]
+        },
+        {
+          "id": "ellen-wilson-woodrow-wilson-1913-1914",
+          "name": "Ellen Wilson",
+          "subtitle": "Woodrow Wilson · 1913–1914",
+          "aliases": [
+            "Ellen Axson Wilson"
+          ]
+        },
+        {
+          "id": "margaret-wilson-woodrow-wilson-1914-1915-acting",
+          "name": "Margaret Wilson",
+          "subtitle": "Woodrow Wilson · 1914–1915 · acting",
+          "aliases": []
+        },
+        {
+          "id": "edith-wilson-woodrow-wilson-1915-1921",
+          "name": "Edith Wilson",
+          "subtitle": "Woodrow Wilson · 1915–1921",
+          "aliases": [
+            "Edith Bolling Wilson"
+          ]
+        },
+        {
+          "id": "florence-harding-warren-g-harding-1921-1923",
+          "name": "Florence Harding",
+          "subtitle": "Warren G. Harding · 1921–1923",
+          "aliases": []
+        },
+        {
+          "id": "grace-coolidge-calvin-coolidge-1923-1929",
+          "name": "Grace Coolidge",
+          "subtitle": "Calvin Coolidge · 1923–1929",
+          "aliases": []
+        },
+        {
+          "id": "lou-hoover-herbert-hoover-1929-1933",
+          "name": "Lou Hoover",
+          "subtitle": "Herbert Hoover · 1929–1933",
+          "aliases": [
+            "Lou Henry Hoover"
+          ]
+        },
+        {
+          "id": "eleanor-roosevelt-franklin-d-roosevelt-1933-1945",
+          "name": "Eleanor Roosevelt",
+          "subtitle": "Franklin D. Roosevelt · 1933–1945",
+          "aliases": [
+            "Anna Eleanor Roosevelt"
+          ]
+        },
+        {
+          "id": "bess-truman-harry-s-truman-1945-1953",
+          "name": "Bess Truman",
+          "subtitle": "Harry S. Truman · 1945–1953",
+          "aliases": [
+            "Elizabeth Truman"
+          ]
+        },
+        {
+          "id": "mamie-eisenhower-dwight-d-eisenhower-1953-1961",
+          "name": "Mamie Eisenhower",
+          "subtitle": "Dwight D. Eisenhower · 1953–1961",
+          "aliases": [
+            "Mamie Doud Eisenhower"
+          ]
+        },
+        {
+          "id": "jacqueline-kennedy-john-f-kennedy-1961-1963",
+          "name": "Jacqueline Kennedy",
+          "subtitle": "John F. Kennedy · 1961–1963",
+          "aliases": [
+            "Jackie Kennedy",
+            "Jacqueline Kennedy Onassis"
+          ]
+        },
+        {
+          "id": "lady-bird-johnson-lyndon-b-johnson-1963-1969",
+          "name": "Lady Bird Johnson",
+          "subtitle": "Lyndon B. Johnson · 1963–1969",
+          "aliases": [
+            "Claudia Johnson"
+          ]
+        },
+        {
+          "id": "pat-nixon-richard-nixon-1969-1974",
+          "name": "Pat Nixon",
+          "subtitle": "Richard Nixon · 1969–1974",
+          "aliases": [
+            "Patricia Nixon",
+            "Thelma Nixon"
+          ]
+        },
+        {
+          "id": "betty-ford-gerald-ford-1974-1977",
+          "name": "Betty Ford",
+          "subtitle": "Gerald Ford · 1974–1977",
+          "aliases": [
+            "Elizabeth Ford"
+          ]
+        },
+        {
+          "id": "rosalynn-carter-jimmy-carter-1977-1981",
+          "name": "Rosalynn Carter",
+          "subtitle": "Jimmy Carter · 1977–1981",
+          "aliases": []
+        },
+        {
+          "id": "nancy-reagan-ronald-reagan-1981-1989",
+          "name": "Nancy Reagan",
+          "subtitle": "Ronald Reagan · 1981–1989",
+          "aliases": [
+            "Nancy Davis Reagan"
+          ]
+        },
+        {
+          "id": "barbara-bush-george-h-w-bush-1989-1993",
+          "name": "Barbara Bush",
+          "subtitle": "George H. W. Bush · 1989–1993",
+          "aliases": [
+            "Barbara Pierce Bush"
+          ]
+        },
+        {
+          "id": "hillary-clinton-bill-clinton-1993-2001",
+          "name": "Hillary Clinton",
+          "subtitle": "Bill Clinton · 1993–2001",
+          "aliases": [
+            "Hillary Rodham Clinton"
+          ]
+        },
+        {
+          "id": "laura-bush-george-w-bush-2001-2009",
+          "name": "Laura Bush",
+          "subtitle": "George W. Bush · 2001–2009",
+          "aliases": [
+            "Laura Welch Bush"
+          ]
+        },
+        {
+          "id": "michelle-obama-barack-obama-2009-2017",
+          "name": "Michelle Obama",
+          "subtitle": "Barack Obama · 2009–2017",
+          "aliases": [
+            "Michelle Robinson Obama"
+          ]
+        },
+        {
+          "id": "melania-trump-donald-trump-2017-2021-2025-present",
+          "name": "Melania Trump",
+          "subtitle": "Donald Trump · 2017–2021, 2025–present",
+          "aliases": [
+            "Melania Knauss Trump"
+          ]
+        },
+        {
+          "id": "jill-biden-joe-biden-2021-2025",
+          "name": "Jill Biden",
+          "subtitle": "Joe Biden · 2021–2025",
+          "aliases": [
+            "Jill Jacobs Biden",
+            "Dr. Jill Biden"
+          ]
+        }
+      ]
+    }
+  ]
+}
