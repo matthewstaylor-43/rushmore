@@ -116,8 +116,7 @@ const categories = [
 ];
 
 
-// --- Wave 2: import-template CSVs (categories.csv + one CSV per category) ---
-const wave2Dir = join(root, "..", "candidates-wave2");
+// --- Waves 2+3: import-template CSVs (categories.csv + one CSV per category) ---
 const EMOJI = {
   fruits: "🍎", vegetables: "🥕", "ice-cream-flavors": "🍦",
   pirates: "🏴‍☠️", "green-skinned-characters": "🟢", elves: "🧝",
@@ -125,12 +124,39 @@ const EMOJI = {
   "european-countries": "🌍", "european-cities": "🏙️",
   "famous-zoos": "🦁", "dog-breeds": "🐕", "domestic-cat-breeds": "🐈",
   "shades-of-red": "🔴", "dr-seuss-characters": "🎩", ballets: "🩰",
-  "fast-food-mascots": "🍔", "insurance-mascots": "🛡️",
+  "fast-food-mascots": "🍔", "insurance-mascots": "🛡️", "cereal-mascots": "🥣",
+  "country-artists": "🤠", "rock-bands": "🎸", "boy-bands": "🎤",
+  "girl-groups": "💃", rappers: "🎙️", "jazz-musicians": "🎷",
+  "classical-composers": "🎼", "wind-instruments": "🎺",
+  "string-instruments": "🎻", "one-hit-wonders": "💿",
+  "nfl-all-time-qbs": "🏈", "nfl-current-qbs": "🏈", "nba-all-time-players": "🏀",
+  "mlb-all-time-players": "⚾", "soccer-players": "⚽", "f1-drivers": "🏎️",
+  "nfl-teams": "🏟️", "nba-teams": "🏀",
+  "horror-villains": "🔪", "animated-movies": "🎞️", sitcoms: "📺",
+  "disney-princesses": "👑", "pixar-movies": "💡", "marvel-heroes": "🦸",
+  "star-wars-characters": "🌌", "movie-villains": "😈",
+  "fictional-detectives": "🕵️", "tv-shows": "📺",
+  "us-states": "🗺️", rivers: "🏞️", mountains: "⛰️", islands: "🏝️",
+  "us-national-parks": "🌲", "famous-landmarks": "🗽", "world-capitals": "🏙️",
+  "fast-food-chains": "🍟", cereals: "🥣", "candy-bars": "🍫", sodas: "🥤",
+  "pizza-toppings": "🍕", "breakfast-foods": "🥞", cheeses: "🧀",
+  "big-cats": "🐅", birds: "🦉", "ocean-animals": "🐙", dinosaurs: "🦖",
+  "mythical-creatures": "🐉", trees: "🌳",
+  "nintendo-characters": "🍄", "video-game-villains": "👾",
+  "mario-characters": "🍄", "video-game-consoles": "🎮", "board-games": "🎲",
+  authors: "✍️", "childrens-books": "📖", "comic-book-heroes": "💥",
+  "literary-villains": "📚",
+  explorers: "🧭", inventions: "💡", "planets-moons": "🪐",
+  "chemical-elements": "⚗️", constellations: "✨",
+  "halloween-costumes": "🎃", "thanksgiving-foods": "🦃",
 };
-const wave2Cats = parseCsv(readFileSync(join(wave2Dir, "categories.csv"), "utf8"));
+const waveDirs = ["candidates-wave2", "candidates-wave3"].map((d) => join(root, "..", d));
+const waveCats = waveDirs.flatMap((dir) =>
+  parseCsv(readFileSync(join(dir, "categories.csv"), "utf8")).map((r) => ({ ...r, _dir: dir }))
+);
 const groups = [
   { id: "classics", title: "Original Mountains", subtitle: "The first four", status: "draft", sortOrder: 0 },
-  ...wave2Cats
+  ...waveCats
     .filter((r) => !r.parent_id)
     .map((r) => ({
       id: r.category_id,
@@ -139,9 +165,9 @@ const groups = [
       status: r.status || "draft",
       sortOrder: Number(r.sort_order) || 0,
     })),
-];
-for (const r of wave2Cats.filter((r) => r.parent_id)) {
-  const rows = parseCsv(readFileSync(join(wave2Dir, `${r.category_id}.csv`), "utf8"));
+].sort((a, b) => a.sortOrder - b.sortOrder);
+for (const r of waveCats.filter((r) => r.parent_id)) {
+  const rows = parseCsv(readFileSync(join(r._dir, `${r.category_id}.csv`), "utf8"));
   categories.push({
     id: r.category_id,
     parentId: r.parent_id,

@@ -37,6 +37,16 @@ function loadJson(key, fallback) {
   }
 }
 
+// Picker order is alphabetical so list position doesn't nudge picks.
+// Case-insensitive, leading "The " ignored ("The Grinch" files under G).
+function alphaKey(name) {
+  return (name ?? "").trim().toLowerCase().replace(/^the\s+/, "");
+}
+function byNameAlpha(a, b) {
+  return alphaKey(a.name).localeCompare(alphaKey(b.name)) ||
+    (a.name ?? "").localeCompare(b.name ?? "");
+}
+
 // Deterministic daily pick: rotates through live categories by date.
 function dailyCategory(categories) {
   const now = new Date();
@@ -420,13 +430,17 @@ export default function Home() {
   const progressVotes = isPooled ? pooledCat.totalBallots : myVote ? 1 : 0;
 
   const q = query.trim().toLowerCase();
-  const matches = category.candidates.filter(
-    (c) =>
-      !q ||
-      c.name.toLowerCase().includes(q) ||
-      (c.subtitle ?? "").toLowerCase().includes(q) ||
-      (c.aliases ?? []).some((a) => a.toLowerCase().includes(q))
-  );
+  // Available answers A-Z (display only; results stay ranked by votes,
+  // plaques keep the user's pick order).
+  const matches = category.candidates
+    .filter(
+      (c) =>
+        !q ||
+        c.name.toLowerCase().includes(q) ||
+        (c.subtitle ?? "").toLowerCase().includes(q) ||
+        (c.aliases ?? []).some((a) => a.toLowerCase().includes(q))
+    )
+    .sort(byNameAlpha);
 
   function toggle(id) {
     const next = draftIds.includes(id)
