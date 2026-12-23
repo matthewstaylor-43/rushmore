@@ -198,6 +198,20 @@ function Bust() {
   );
 }
 
+// Plaque names auto-fit: longer names (and longer single words) get a
+// smaller font so they wrap at spaces instead of hyphen-breaking.
+// Longest candidate in the data is 59 chars (Children's Books).
+function plaqueNameClass(name) {
+  const len = (name ?? "").length;
+  const longestWord = Math.max(0, ...(name ?? "").split(/\s+/).map((w) => w.length));
+  const score = len + Math.max(0, longestWord - 10) * 2;
+  if (score > 38) return "plaque-name name-xxs";
+  if (score > 26) return "plaque-name name-xs";
+  if (score > 18) return "plaque-name name-sm";
+  if (score > 12) return "plaque-name name-md";
+  return "plaque-name";
+}
+
 function Mountain({ picks, onRemove }) {
   return (
     <div className="cliff">
@@ -241,9 +255,12 @@ function Mountain({ picks, onRemove }) {
               <div className={`plaque${pick ? "" : " empty"}`}>
                 {pick ? (
                   <>
-                    <span className="plaque-name">{pick.name}</span>
+                    <span className={plaqueNameClass(pick.name)}>{pick.name}</span>
                     {pick.pct != null && (
-                      <span className="plaque-pct">{pick.pct}% of lists</span>
+                      <span className="plaque-pct">
+                        <strong>{pick.pct}%</strong>
+                        <small>of lists</small>
+                      </span>
                     )}
                   </>
                 ) : (
@@ -345,6 +362,20 @@ function shareUrl(categoryId) {
   return `${base}?cat=${encodeURIComponent(categoryId)}`;
 }
 
+// Matthew's share template (Dec 23, 2026).
+function myShareText(category, pickNames) {
+  return [
+    `Here's my Mount Rushmore of ${category.title}`,
+    "",
+    ...pickNames.map((n) => `👤 ${n}`),
+    "",
+    `Share yours at ${shareUrl(category.id)}`,
+  ].join("\n");
+}
+function mountainShareText(category) {
+  return `Mount Rushmore of ${category.title} — pick your four and carve them in stone:\n\nShare yours at ${shareUrl(category.id)}`;
+}
+
 export default function Home() {
   const [categories, setCategories] = useState(BUNDLED_CATEGORIES);
   const [groups, setGroups] = useState(BUNDLED_GROUPS);
@@ -357,6 +388,9 @@ export default function Home() {
   const [drafts, setDrafts] = useState({}); // categoryId -> [candidateId]
   const [editing, setEditing] = useState(false);
   const [query, setQuery] = useState("");
+  // Search-first picker (Taylor's idea): list hidden until typing or
+  // the "Show all options" toggle is on.
+  const [showAll, setShowAll] = useState(false);
   const [suggestion, setSuggestion] = useState("");
   const [suggestMsg, setSuggestMsg] = useState("");
   const [ready, setReady] = useState(false);
@@ -420,6 +454,7 @@ export default function Home() {
     setBrowsing(false);
     setEditing(false);
     setQuery("");
+    setShowAll(false);
     setSuggestion("");
     setSuggestMsg("");
     window.scrollTo(0, 0);
@@ -644,6 +679,29 @@ export default function Home() {
     }
   }
 
+  // Search-first: list appears while typing, or via the toggle.
+  const listVisible = showAll || q.length > 0;
+  const suggestSection = (
+    <section className="suggest">
+      <h3>Missing something?</h3>
+      <div className="suggest-row">
+        <input
+          type="text"
+          placeholder="Suggest a missing candidate"
+          maxLength={200}
+          value={suggestion}
+          onChange={(e) => setSuggestion(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && submitSuggestion()}
+          aria-label="Suggest a missing candidate"
+        />
+        <button type="button" className="secondary" onClick={submitSuggestion}>
+          Suggest
+        </button>
+      </div>
+      <div className="msg">{suggestMsg}</div>
+    </section>
+  );
+
   return (
     <main className="wrap">
       {header}
@@ -658,8 +716,8 @@ export default function Home() {
           className="secondary share-btn share-small"
           text={
             myVote
-              ? `My Mount Rushmore of ${category.title}: ${myVote.map((id) => byId.get(id)?.name ?? id).join(", ")} — carve yours: ${shareUrl(category.id)}`
-              : `Mount Rushmore of ${category.title} — pick your four: ${shareUrl(category.id)}`
+              ? myShareText(category, myVote.map((id) => byId.get(id)?.name ?? id))
+              : mountainShareText(category)
           }
         />
       </div>
@@ -704,13 +762,15 @@ export default function Home() {
             <ShareButton
               label="Share my four"
               className="carve share-btn"
-              text={`My Mount Rushmore of ${category.title}: ${myVote.map((id) => byId.get(id)?.name ?? id).join(", ")} — carve yours: ${shareUrl(category.id)}`}
+              text={myShareText(category, myVote.map((id) => byId.get(id)?.name ?? id))}
             />
             <button
               type="button"
               className="secondary"
               onClick={() => {
                 setDrafts({ ...drafts, [category.id]: myVote });
+                setQuery("");
+                setShowAll(false);
                 setEditing(true);
               }}
             >
@@ -731,7 +791,22 @@ export default function Home() {
             onChange={(e) => setQuery(e.target.value)}
             aria-label={`Search ${category.title}`}
           />
-          <div className="candidates">
+          <button
+            type="button"
+            className="secondary list-toggle"
+            aria-expanded={showAll}
+            aria-controls="candidate-list"
+            onClick={() => setShowAll(!showAll)}
+          >
+            {showAll ? "Hide list" : `Show all options (${category.candidates.length})`}
+          </button>
+          {!listVisible && (
+            <p className="search-hint">
+              Start typing to search — or show all options if you&apos;re stuck.
+            </p>
+          )}
+          {listVisible && (
+          <div className="candidates" id="candidate-list">
             {matches.length === 0 && (
               <div className="no-results">
                 No matches. Only listed candidates can be picked — suggest what&apos;s missing below.
@@ -756,13 +831,16 @@ export default function Home() {
               );
             })}
           </div>
+          )}
           <div className="actions">
             <button type="button" className="carve" disabled={draftIds.length !== 4} onClick={carve}>
               CARVE MY 4 ({draftIds.length}/4)
             </button>
           </div>
+          {(showAll || (q.length > 0 && matches.length <= 3)) && suggestSection}
         </>
       )}
+      {showResults && suggestSection}
 
       <section className="other-cats">
         <div className="daily-label">OTHER MOUNTAINS</div>
@@ -778,25 +856,6 @@ export default function Home() {
             Browse all {categories.length} mountains
           </button>
         </div>
-      </section>
-
-      <section className="suggest">
-        <h3>Missing something?</h3>
-        <div className="suggest-row">
-          <input
-            type="text"
-            placeholder="Suggest a missing candidate"
-            maxLength={200}
-            value={suggestion}
-            onChange={(e) => setSuggestion(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && submitSuggestion()}
-            aria-label="Suggest a missing candidate"
-          />
-          <button type="button" className="secondary" onClick={submitSuggestion}>
-            Suggest
-          </button>
-        </div>
-        <div className="msg">{suggestMsg}</div>
       </section>
 
       <Footer />
