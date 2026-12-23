@@ -90,8 +90,15 @@ button.niche:hover { background: linear-gradient(180deg, rgba(70,83,106,.70), rg
   margin-top: 8px; background: #e8e3d3; border: 3px solid #1d2733; color: #1d2733;
   box-shadow: 2px 2px 0 rgba(29,39,51,.55);
   font-weight: 900; font-size: clamp(10px, 2.9vw, 13px); line-height: 1.25;
-  padding: 6px 2px; width: 100%; flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 6px 2px; width: 100%; flex: 1; display: flex; flex-direction: column; gap: 5px;
+  align-items: center; justify-content: center;
   overflow-wrap: anywhere; hyphens: auto;
+}
+.plaque-name { overflow-wrap: anywhere; }
+.plaque-pct {
+  background: #5b8c5a; color: #fff; border: 2px solid #1d2733;
+  font-size: clamp(9px, 2.4vw, 11px); font-weight: 900; line-height: 1.2;
+  padding: 2px 5px; white-space: nowrap;
 }
 .plaque.empty { color: #7a7565; border-style: dashed; background: rgba(216,210,191,.92); }
 .scree {
@@ -186,3 +193,8 @@ button.niche:hover { background: linear-gradient(180deg, rgba(70,83,106,.70), rg
   .niche { min-height: 168px; }
   .logo { font-size: 17px; }
 }
+
+/* Grouped browse (parent tree) */
+.browse-group { margin-top: 22px; }
+.group-heading { margin: 0 0 2px; font-size: 22px; }
+.group-sub { margin: 0 0 10px; font-size: 13px; font-weight: 700; opacity: 0.8; }

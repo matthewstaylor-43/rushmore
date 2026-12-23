@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSql, ensureReady, CATEGORY_IDS } from "../../../lib/db";
+import { getSql, ensureReady, isLiveCategory } from "../../../lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +28,6 @@ export async function POST(request) {
   }
   const { categoryId, candidateIds, deviceId } = body ?? {};
 
-  if (!CATEGORY_IDS.has(categoryId)) return badRequest("Unknown categoryId");
   if (
     !Array.isArray(candidateIds) ||
     candidateIds.length !== 4 ||
@@ -43,6 +42,9 @@ export async function POST(request) {
 
   try {
     await ensureReady(sql);
+    if (!(await isLiveCategory(sql, categoryId))) {
+      return badRequest("Unknown categoryId");
+    }
 
     const found = await sql`
       SELECT id FROM candidates
@@ -87,13 +89,15 @@ export async function DELETE(request) {
     return badRequest("Invalid JSON body");
   }
   const { categoryId, deviceId } = body ?? {};
-  if (!CATEGORY_IDS.has(categoryId)) return badRequest("Unknown categoryId");
   if (typeof deviceId !== "string" || !deviceId || deviceId.length > 128) {
     return badRequest("deviceId is required");
   }
 
   try {
     await ensureReady(sql);
+    if (!(await isLiveCategory(sql, categoryId))) {
+      return badRequest("Unknown categoryId");
+    }
     await sql`
       DELETE FROM ballots
       WHERE category_id = ${categoryId} AND device_id = ${deviceId}`;

@@ -3,7 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import data from "../lib/data.json";
 
-const CATEGORIES = data.categories;
+// Bundled fallback (all 23 categories). On load the client swaps in
+// Neon categories from /api/categories when available, so Matthew's
+// Neon console edits show without a redeploy.
+const BUNDLED_CATEGORIES = data.categories;
+const BUNDLED_GROUPS = data.groups ?? [];
 const QUIZ_UNLOCK_VOTES = 200;
 const VOTES_KEY = "rushmore:votes";
 const SUGGESTIONS_KEY = "rushmore:suggestions";
@@ -33,13 +37,23 @@ function loadJson(key, fallback) {
   }
 }
 
-// Deterministic daily pick: rotates through the categories by calendar date.
-function dailyCategory() {
+// Deterministic daily pick: rotates through live categories by date.
+function dailyCategory(categories) {
   const now = new Date();
   const dayNumber = Math.floor(
     Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000
   );
-  return CATEGORIES[((dayNumber % CATEGORIES.length) + CATEGORIES.length) % CATEGORIES.length];
+  return categories[((dayNumber % categories.length) + categories.length) % categories.length];
+}
+
+function CategoryCard({ c, daily, votes, ready, onOpen }) {
+  return (
+    <button type="button" className="card" onClick={() => onOpen(c.id)}>
+      <h2>{c.emoji} {c.title}</h2>
+      <p>{c.candidates.length} candidates{c.id === daily.id ? " · today's daily" : ""}</p>
+      {ready && votes[c.id] && <span className="voted-tag">✓ Carved</span>}
+    </button>
+  );
 }
 
 /* Original carved-cliff / letter-R mark. No emoji, no borrowed art. */
@@ -148,7 +162,16 @@ function Mountain({ picks, onRemove }) {
             <>
               <Bust />
               <div className={`plaque${pick ? "" : " empty"}`}>
-                {pick ? pick.name : `PICK ${i + 1}`}
+                {pick ? (
+                  <>
+                    <span className="plaque-name">{pick.name}</span>
+                    {pick.pct != null && (
+                      <span className="plaque-pct">{pick.pct}% of lists</span>
+                    )}
+                  </>
+                ) : (
+                  `PICK ${i + 1}`
+                )}
               </div>
             </>
           );
@@ -206,9 +229,12 @@ function ResultRow({ candidate, pct, count, total, mine }) {
 }
 
 export default function Home() {
-  const daily = useMemo(dailyCategory, []);
+  const [categories, setCategories] = useState(BUNDLED_CATEGORIES);
+  const [groups, setGroups] = useState(BUNDLED_GROUPS);
+  const daily = useMemo(() => dailyCategory(categories), [categories]);
   // Default screen: today's daily poll, open immediately.
-  const [categoryId, setCategoryId] = useState(daily.id);
+  // categoryId null = follow the daily (also after Neon data loads).
+  const [categoryId, setCategoryId] = useState(null);
   const [browsing, setBrowsing] = useState(false);
   const [votes, setVotes] = useState({}); // categoryId -> [candidateId x4]
   const [drafts, setDrafts] = useState({}); // categoryId -> [candidateId]
@@ -225,6 +251,19 @@ export default function Home() {
     setVotes(loadJson(VOTES_KEY, {}));
     getDeviceId();
     setReady(true);
+    // Neon-driven categories; bundled data.json is the fallback.
+    (async () => {
+      try {
+        const res = await fetch("/api/categories");
+        const json = await res.json();
+        if (json.pooled && Array.isArray(json.categories) && json.categories.length) {
+          setCategories(json.categories);
+          if (Array.isArray(json.groups)) setGroups(json.groups);
+        }
+      } catch {
+        // No database / offline: bundled categories carry on.
+      }
+    })();
   }, []);
 
   async function refreshPooled(catId) {
@@ -239,12 +278,12 @@ export default function Home() {
     }
   }
 
-  useEffect(() => {
-    if (!browsing) refreshPooled(categoryId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categoryId, browsing]);
+  const category = categories.find((c) => c.id === categoryId) ?? daily;
 
-  const category = CATEGORIES.find((c) => c.id === categoryId) ?? daily;
+  useEffect(() => {
+    if (!browsing) refreshPooled(category.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [category.id, browsing]);
 
   function openCategory(id) {
     setCategoryId(id);
@@ -270,7 +309,7 @@ export default function Home() {
     <>
       <Scene />
       <div className="top">
-        <button type="button" className="logo" onClick={() => openCategory(daily.id)} aria-label="Rushmore — today's daily">
+        <button type="button" className="logo" onClick={() => openCategory(null)} aria-label="Rushmore — today's daily">
           <LogoMark />
           <span>RUSHMORE</span>
         </button>
@@ -283,7 +322,7 @@ export default function Home() {
         <button
           type="button"
           className={!browsing && category.id === daily.id ? "tab active" : "tab"}
-          onClick={() => openCategory(daily.id)}
+          onClick={() => openCategory(null)}
         >
           ★ Daily
         </button>
@@ -305,15 +344,33 @@ export default function Home() {
         <div className="daily-label">BROWSE ALL CATEGORIES</div>
         <h1>Pick a mountain</h1>
         <p className="tagline">Today&apos;s daily is {daily.title}. Every category is open to carve.</p>
-        <div className="browse">
-          {CATEGORIES.map((c) => (
-            <button key={c.id} type="button" className="card" onClick={() => openCategory(c.id)}>
-              <h2>{c.emoji} {c.title}</h2>
-              <p>{c.candidates.length} candidates{c.id === daily.id ? " · today's daily" : ""}</p>
-              {ready && votes[c.id] && <span className="voted-tag">✓ Carved</span>}
-            </button>
-          ))}
-        </div>
+        {groups.map((g) => {
+          const inGroup = categories.filter((c) => c.parentId === g.id);
+          if (!inGroup.length) return null;
+          return (
+            <section key={g.id} className="browse-group">
+              <h2 className="group-heading">{g.title}</h2>
+              {g.subtitle && <p className="group-sub">{g.subtitle}</p>}
+              <div className="browse">
+                {inGroup.map((c) => (
+                  <CategoryCard key={c.id} c={c} daily={daily} votes={votes} ready={ready} onOpen={openCategory} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
+        {categories.some((c) => !groups.some((g) => g.id === c.parentId)) && (
+          <section className="browse-group">
+            <h2 className="group-heading">More Mountains</h2>
+            <div className="browse">
+              {categories
+                .filter((c) => !groups.some((g) => g.id === c.parentId))
+                .map((c) => (
+                  <CategoryCard key={c.id} c={c} daily={daily} votes={votes} ready={ready} onOpen={openCategory} />
+                ))}
+            </div>
+          </section>
+        )}
         <Footer />
       </main>
     );
@@ -367,8 +424,8 @@ export default function Home() {
     (c) =>
       !q ||
       c.name.toLowerCase().includes(q) ||
-      c.subtitle.toLowerCase().includes(q) ||
-      c.aliases.some((a) => a.toLowerCase().includes(q))
+      (c.subtitle ?? "").toLowerCase().includes(q) ||
+      (c.aliases ?? []).some((a) => a.toLowerCase().includes(q))
   );
 
   function toggle(id) {
@@ -460,7 +517,14 @@ export default function Home() {
       <p className="tagline">Pick your four. Carve them in stone.</p>
 
       <Mountain
-        picks={showResults ? myVote.map((id) => byId.get(id)).filter(Boolean) : picks}
+        picks={
+          showResults
+            ? myVote
+                .map((id) => byId.get(id))
+                .filter(Boolean)
+                .map((c) => ({ ...c, pct: pctOf(c.id) }))
+            : picks
+        }
         onRemove={showResults ? null : toggle}
       />
       <Progress votes={progressVotes} pooled={isPooled} />
@@ -469,25 +533,12 @@ export default function Home() {
         <section className="card results" style={{ marginTop: 16 }}>
           <h2>✓ Carved!</h2>
           <p style={{ marginBottom: 10 }}>
-            Your Mount Rushmore of {category.title}, and how often each pick
-            shows up on people&apos;s lists.{" "}
+            Your Mount Rushmore of {category.title} — the % under each pick
+            is how often it shows up on people&apos;s lists.{" "}
             {isPooled
               ? `${totalLists} ${totalLists === 1 ? "list" : "lists"} so far, counting everyone.`
               : `Right now this counts lists on this device only (${totalLists} ${totalLists === 1 ? "list" : "lists"} so far).`}
           </p>
-          <h3 className="results-heading">Your four</h3>
-          <ul>
-            {myVote.map((id) => (
-              <ResultRow
-                key={id}
-                candidate={byId.get(id)}
-                pct={pctOf(id)}
-                count={counts.get(id) ?? 0}
-                total={totalLists}
-                mine
-              />
-            ))}
-          </ul>
           <h3 className="results-heading">Top of the mountain so far</h3>
           <ul>
             {topResults.map((r) => (
@@ -563,13 +614,16 @@ export default function Home() {
       <section className="other-cats">
         <div className="daily-label">OTHER MOUNTAINS</div>
         <div className="browse">
-          {CATEGORIES.filter((c) => c.id !== category.id).map((c) => (
-            <button key={c.id} type="button" className="card" onClick={() => openCategory(c.id)}>
-              <h2>{c.emoji} {c.title}</h2>
-              <p>{c.candidates.length} candidates{c.id === daily.id ? " · today's daily" : ""}</p>
-              {ready && votes[c.id] && <span className="voted-tag">✓ Carved</span>}
-            </button>
-          ))}
+          {categories
+            .filter((c) => c.id !== category.id && c.parentId === category.parentId)
+            .map((c) => (
+              <CategoryCard key={c.id} c={c} daily={daily} votes={votes} ready={ready} onOpen={openCategory} />
+            ))}
+        </div>
+        <div className="actions">
+          <button type="button" className="secondary" onClick={openBrowse}>
+            Browse all {categories.length} mountains
+          </button>
         </div>
       </section>
 

@@ -1,15 +1,23 @@
 -- Rushmore — Neon (Postgres) schema.
 --
--- The app creates these tables automatically on first API use
--- (CREATE TABLE IF NOT EXISTS in lib/db.js) and seeds categories +
--- candidates from lib/data.json ONLY if the candidates table is empty,
--- so manual edits in the Neon console are never overwritten.
+-- The app creates/extends these tables automatically on first API use
+-- (lib/db.js) and seeds bundled groups/categories/candidates with
+-- INSERT ... ON CONFLICT (id) DO NOTHING + NULL-only backfills, so
+-- manual edits in the Neon console are never overwritten and new
+-- bundled categories appear on first API hit after a deploy.
+-- Neon is then the source of truth (/api/categories): console edits
+-- (status='live' playable, parent_id = grouping parent) show on the
+-- site without redeploy. lib/data.json is the bundled fallback.
 -- This file is the reference copy; running it by hand is optional.
 
 create table if not exists categories (
-  id    text primary key,          -- e.g. 'christmas-movies'
-  name  text not null,             -- e.g. 'Christmas Movies'
-  emoji text
+  id         text primary key,     -- e.g. 'christmas-movies', 'pirates', 'food' (group)
+  name       text not null,        -- e.g. 'Christmas Movies'
+  emoji      text,
+  parent_id  text,                 -- grouping parent id, e.g. 'fiction'; null for groups
+  subtitle   text,
+  status     text,                 -- 'live' = playable, 'draft' = hidden/grouping
+  sort_order integer
 );
 
 create table if not exists candidates (
@@ -17,7 +25,8 @@ create table if not exists candidates (
   category_id text not null references categories (id),
   name        text not null,
   subtitle    text,
-  aliases     text                 -- JSON array of search aliases
+  aliases     text,                -- JSON array of search aliases (pipe-separated also parsed)
+  sort_order  integer
 );
 create index if not exists candidates_category_idx on candidates (category_id);
 

@@ -3,9 +3,16 @@
 Pick your Mount Rushmore (top 4) for a category and carve it in stone.
 Poll side only for now; the quiz side unlocks per category at 200 votes.
 
-Categories: U.S. Presidents (45), U.S. Cities (133), Christmas Movies (143),
-U.S. First Ladies (57). Candidate lists come from the approved CSVs in
-`../candidates/` — `lib/data.json` is generated from them, never hand-edited.
+Categories: 23 playable polls — the original 4 (U.S. Presidents, U.S.
+Cities, Christmas Movies, U.S. First Ladies) plus 19 wave-2 lists
+(Fruits, Pirates, European Countries/Cities, Elves, mascots, breeds,
+etc.), grouped in Browse by parent tree (Original Mountains / Food /
+Fiction / Geography / Animals / Arts / Mascots). Candidate lists come
+from the approved CSVs in `../candidates/` and `../candidates-wave2/` —
+`lib/data.json` is generated from them, never hand-edited. It is the
+bundled fallback + Neon seed source; the live site reads
+categories/candidates from Neon (`GET /api/categories`, status='live'),
+so Neon console edits appear without redeploy.
 
 **Storage:** votes and suggestions pool in Neon Postgres when
 `DATABASE_URL` is set (see below): one ballot per device per category,
@@ -32,7 +39,7 @@ npm start          # http://localhost:3000
 If a candidate CSV changes, regenerate the data file:
 
 ```bash
-npm run build:data   # reads ../candidates/*.csv -> lib/data.json
+npm run build:data   # reads ../candidates/*.csv + ../candidates-wave2/*.csv -> lib/data.json
 ```
 
 ## Deploy (next step)

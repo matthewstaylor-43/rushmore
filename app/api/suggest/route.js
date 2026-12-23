@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSql, ensureReady, CATEGORY_IDS } from "../../../lib/db";
+import { getSql, ensureReady, isLiveCategory } from "../../../lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -26,12 +26,6 @@ export async function POST(request) {
   const { categoryId, deviceId } = body ?? {};
   const text = typeof body?.text === "string" ? body.text.trim() : "";
 
-  if (!CATEGORY_IDS.has(categoryId)) {
-    return NextResponse.json(
-      { pooled: true, error: "Unknown categoryId" },
-      { status: 400 }
-    );
-  }
   if (!text || text.length > 200) {
     return NextResponse.json(
       { pooled: true, error: "text must be 1–200 characters" },
@@ -41,6 +35,12 @@ export async function POST(request) {
 
   try {
     await ensureReady(sql);
+    if (!(await isLiveCategory(sql, categoryId))) {
+      return NextResponse.json(
+        { pooled: true, error: "Unknown categoryId" },
+        { status: 400 }
+      );
+    }
     await sql`
       INSERT INTO suggestions (category_id, text, device_id)
       VALUES (${categoryId}, ${text},

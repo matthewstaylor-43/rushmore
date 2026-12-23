@@ -1,4 +1,7 @@
-// Generates lib/data.json from the approved candidate CSVs in ../candidates/.
+// Generates lib/data.json from the approved candidate CSVs in ../candidates/
+// (original 4) and ../candidates-wave2/ (19 more, import-template format).
+// lib/data.json is the bundled fallback + Neon seed source; the live site
+// reads categories/candidates from Neon via /api/categories when available.
 // Run: npm run build:data   (re-run whenever a CSV changes)
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -53,6 +56,10 @@ function load(file, map) {
 const categories = [
   {
     id: "us-presidents",
+    parentId: "classics",
+    subtitle: "Every person who held the office",
+    status: "live",
+    sortOrder: 1,
     title: "U.S. Presidents",
     emoji: "🏛️",
     candidates: load("us-presidents.csv", (r) => ({
@@ -63,6 +70,10 @@ const categories = [
   },
   {
     id: "us-cities",
+    parentId: "classics",
+    subtitle: "Top 100 by population plus state capitals",
+    status: "live",
+    sortOrder: 2,
     title: "U.S. Cities",
     emoji: "🌆",
     candidates: load("us-cities.csv", (r) => ({
@@ -76,6 +87,10 @@ const categories = [
   },
   {
     id: "christmas-movies",
+    parentId: "classics",
+    subtitle: "Features and classic TV specials (Die Hard counts)",
+    status: "live",
+    sortOrder: 3,
     title: "Christmas Movies",
     emoji: "🎄",
     candidates: load("christmas-movies.csv", (r) => ({
@@ -86,6 +101,10 @@ const categories = [
   },
   {
     id: "us-first-ladies",
+    parentId: "classics",
+    subtitle: "Official and acting first ladies",
+    status: "live",
+    sortOrder: 4,
     title: "U.S. First Ladies",
     emoji: "🌸",
     candidates: load("us-first-ladies.csv", (r) => ({
@@ -96,6 +115,54 @@ const categories = [
   },
 ];
 
-writeFileSync(join(root, "lib", "data.json"), JSON.stringify({ categories }, null, 2) + "\n");
+
+// --- Wave 2: import-template CSVs (categories.csv + one CSV per category) ---
+const wave2Dir = join(root, "..", "candidates-wave2");
+const EMOJI = {
+  fruits: "🍎", vegetables: "🥕", "ice-cream-flavors": "🍦",
+  pirates: "🏴‍☠️", "green-skinned-characters": "🟢", elves: "🧝",
+  "fictional-cowboys": "🤠", speedsters: "⚡", "fictional-jon-john": "👤",
+  "european-countries": "🌍", "european-cities": "🏙️",
+  "famous-zoos": "🦁", "dog-breeds": "🐕", "domestic-cat-breeds": "🐈",
+  "shades-of-red": "🔴", "dr-seuss-characters": "🎩", ballets: "🩰",
+  "fast-food-mascots": "🍔", "insurance-mascots": "🛡️",
+};
+const wave2Cats = parseCsv(readFileSync(join(wave2Dir, "categories.csv"), "utf8"));
+const groups = [
+  { id: "classics", title: "Original Mountains", subtitle: "The first four", status: "draft", sortOrder: 0 },
+  ...wave2Cats
+    .filter((r) => !r.parent_id)
+    .map((r) => ({
+      id: r.category_id,
+      title: r.title,
+      subtitle: r.subtitle,
+      status: r.status || "draft",
+      sortOrder: Number(r.sort_order) || 0,
+    })),
+];
+for (const r of wave2Cats.filter((r) => r.parent_id)) {
+  const rows = parseCsv(readFileSync(join(wave2Dir, `${r.category_id}.csv`), "utf8"));
+  categories.push({
+    id: r.category_id,
+    parentId: r.parent_id,
+    title: r.title,
+    subtitle: r.subtitle,
+    status: r.status || "draft",
+    sortOrder: Number(r.sort_order) || 0,
+    emoji: EMOJI[r.category_id] ?? "🏔️",
+    candidates: rows
+      .filter((c) => c.active !== "no")
+      .map((c) => ({
+        id: c.candidate_id,
+        name: c.name,
+        subtitle: c.subtitle,
+        aliases: c.aliases ? c.aliases.split("|").map((a) => a.trim()).filter(Boolean) : [],
+        sortOrder: Number(c.sort_order) || 0,
+      })),
+  });
+}
+categories.sort((a, b) => a.sortOrder - b.sortOrder);
+
+writeFileSync(join(root, "lib", "data.json"), JSON.stringify({ groups, categories }, null, 2) + "\n");
 for (const c of categories) console.log(`${c.title}: ${c.candidates.length} candidates`);
 console.log("Wrote lib/data.json");
