@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSql, ensureReady, isLiveCategory } from "../../../lib/db";
+import { rateLimited } from "../../../lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,13 @@ export async function POST(request) {
     return NextResponse.json(
       { pooled: true, error: "text must be 1–200 characters" },
       { status: 400 }
+    );
+  }
+
+  if (rateLimited(`suggest:${typeof deviceId === "string" ? deviceId : "anon"}`, 5)) {
+    return NextResponse.json(
+      { pooled: true, error: "Slow down — too many suggestions this minute" },
+      { status: 429 }
     );
   }
 

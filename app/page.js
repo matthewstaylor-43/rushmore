@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import data from "../lib/data.json";
 
-// Bundled fallback (all 23 categories). On load the client swaps in
+// Bundled fallback (all 88 categories). On load the client swaps in
 // Neon categories from /api/categories when available, so Matthew's
 // Neon console edits show without a redeploy.
 const BUNDLED_CATEGORIES = data.categories;
@@ -66,68 +66,134 @@ function CategoryCard({ c, daily, votes, ready, onOpen }) {
   );
 }
 
-/* Original carved-cliff / letter-R mark. No emoji, no borrowed art. */
+/* Original pixel carved-cliff / letter-R mark. Swappable art:
+   replace this component (and Scene/Bust) with Matthew's own sprites later. */
 function LogoMark() {
+  const px = [
+    // [x,y,w,h,fill] stepped granite peaks on an 32x22 grid
+    [2,18,28,4,"#7e8ca0"],[4,14,24,4,"#93a1b5"],[6,10,6,4,"#aeb9c9"],
+    [12,12,6,4,"#93a1b5"],[16,6,6,6,"#c0c9d6"],[22,10,6,4,"#aeb9c9"],
+    [8,8,4,2,"#e8eef5"],[18,4,4,2,"#ffffff"],[24,8,4,2,"#e8eef5"],
+    [4,20,24,2,"#626f85"],[10,14,2,4,"#626f85"],[24,14,2,4,"#626f85"],
+  ];
   return (
-    <svg className="logo-mark" viewBox="0 0 64 44" aria-hidden="true" focusable="false">
-      <polygon points="2,42 10,18 18,10 26,16 34,7 43,14 52,9 62,42" fill="#9aa7b8" stroke="#1d2733" strokeWidth="3" strokeLinejoin="round" />
-      <polygon points="10,18 18,10 22,42 8,42" fill="#7e8ca0" opacity="0.75" />
-      <polygon points="34,7 43,14 46,42 33,42" fill="#b7c1cf" opacity="0.8" />
-      <path d="M6 30 L58 26 M12 37 L56 34" stroke="#5d6b7f" strokeWidth="2" fill="none" />
-      <text x="32" y="34" textAnchor="middle" fontSize="19" fontWeight="900" fill="#1d2733" fontFamily="ui-monospace, Menlo, monospace">R</text>
+    <svg className="logo-mark" viewBox="0 0 32 22" shapeRendering="crispEdges" aria-hidden="true" focusable="false">
+      {px.map(([x,y,w,h,f],i)=>(<rect key={i} x={x} y={y} width={w} height={h} fill={f}/>))}
+      <text x="16" y="20" textAnchor="middle" fontSize="11" fill="#1d2733" className="logo-r">R</text>
     </svg>
   );
 }
 
-/* Layered textured backdrop: sky, sun, clouds, distant hills, pine forest. */
+/* 16-bit pixel backdrop. All art is generated rects (crispEdges) in
+   this one component + globals.css, so Matthew can swap in his own
+   pixel sprites later without touching game logic. */
+function PixelPine({ x, y, s = 1, tone = 0 }) {
+  // Tiered pixel pine rooted at (x, y): 4 branch tiers + trunk.
+  const greens = tone ? ["#3d7a4a", "#2f5d3a", "#24492e"] : ["#2f6b3e", "#245434", "#1b4027"];
+  const tiers = [[22,0],[18,5],[13,10],[8,15]]; // [halfWidth, rowsFromBottom] in units
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <rect x="-2" y="-6" width="4" height="6" fill="#5a4030" />
+      {tiers.map(([hw, up], i) => (
+        <g key={i}>
+          <rect x={-hw} y={-6-up-5} width={hw*2} height="5" fill={greens[Math.min(i,2)]} />
+          <rect x={-hw} y={-6-up-5} width="3" height="5" fill={greens[0]} opacity="0.8" />
+          <rect x={hw-3} y={-6-up-5} width="3" height="5" fill="#122b1a" opacity="0.55" />
+        </g>
+      ))}
+      <rect x="-2" y="-30" width="4" height="4" fill={greens[0]} />
+    </g>
+  );
+}
+
+function PixelCloud({ x, y, s = 1, o = 1 }) {
+  const blocks = [[0,6,44,8],[8,2,26,6],[14,0,14,4],[4,12,34,4]];
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+      {blocks.map(([bx,by,w,h],i)=>(<rect key={i} x={bx} y={by} width={w} height={h} fill="#ffffff"/>))}
+      <rect x="4" y="14" width="36" height="3" fill="#cfe6f5" />
+    </g>
+  );
+}
+
 function Scene() {
+  // Dithered sky: flat bands with checkerboard seams (classic 16-bit).
+  const bands = ["#4a9fd8","#5cabdf","#74bce8","#93cdf0","#b3dcf2","#cfeac9"];
+  const bandH = 34;
+  const dither = [];
+  bands.forEach((c, bi) => {
+    if (bi === 0) return;
+    for (let x = (bi % 2) * 4; x < 480; x += 8) {
+      dither.push(<rect key={`${bi}-${x}`} x={x} y={bi*bandH-4} width="4" height="4" fill={c} />);
+    }
+  });
+  // Stepped hill silhouettes (staircase polygons, no smooth slopes).
+  const step = (pts, base) => {
+    let d = `M0 ${base}`;
+    pts.forEach(([x,y]) => { d += ` L${x} ${y}`; });
+    return d + ` L480 ${base} Z`;
+  };
+  const backPines = [8,44,84,128,168,214,258,302,346,390,432,466];
+  const frontPines = [-6,30,72,116,158,204,248,294,338,382,426,464];
+  const grassPx = [];
+  for (let i = 0; i < 90; i++) {
+    const gx = (i * 53) % 476, gy = 282 + ((i * 29) % 16);
+    grassPx.push(<rect key={i} x={gx} y={gy} width="3" height="3" fill={i%3 ? "#6fa855" : "#8fbf6a"} />);
+  }
   return (
     <div className="scene" aria-hidden="true">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" focusable="false">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#6fb7e8" />
-            <stop offset="0.45" stopColor="#a5d6f2" />
-            <stop offset="0.72" stopColor="#d9eec9" />
-            <stop offset="1" stopColor="#7fae62" />
-          </linearGradient>
-          <pattern id="grassTex" width="46" height="30" patternUnits="userSpaceOnUse">
-            <path d="M6 30 L10 16 L14 30 M24 30 L28 12 L33 30 M38 30 L41 19 L45 30" stroke="#4c7a3d" strokeWidth="2.4" fill="none" opacity="0.55" />
-          </pattern>
-          <pattern id="pineTex" width="90" height="120" patternUnits="userSpaceOnUse">
-            <polygon points="45,4 66,48 56,48 74,84 58,84 78,116 12,116 32,84 16,84 34,48 24,48" fill="#2f5d3a" />
-            <rect x="41" y="112" width="8" height="10" fill="#5a4030" />
-          </pattern>
-        </defs>
-        <rect width="1440" height="900" fill="url(#sky)" />
-        <circle cx="1210" cy="118" r="58" fill="#ffe9a3" opacity="0.95" />
-        <circle cx="1210" cy="118" r="92" fill="#fff3c4" opacity="0.35" />
-        <g fill="#ffffff" opacity="0.88">
-          <ellipse cx="210" cy="110" rx="120" ry="34" />
-          <ellipse cx="285" cy="92" rx="82" ry="30" />
-          <ellipse cx="700" cy="74" rx="105" ry="28" />
-          <ellipse cx="770" cy="60" rx="66" ry="24" />
-          <ellipse cx="1050" cy="190" rx="92" ry="24" opacity="0.7" />
-          <ellipse cx="430" cy="205" rx="76" ry="20" opacity="0.65" />
+      <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMax slice" shapeRendering="crispEdges" focusable="false">
+        {bands.map((c,i)=>(<rect key={c} x="0" y={i*bandH} width="480" height={bandH+2} fill={c}/>))}
+        {dither}
+        {/* square pixel sun with stepped halo */}
+        <g>
+          <rect x="392" y="18" width="56" height="56" fill="#fff3c4" opacity="0.45" />
+          <rect x="398" y="12" width="44" height="68" fill="#fff3c4" opacity="0.35" />
+          <rect x="386" y="24" width="68" height="44" fill="#fff3c4" opacity="0.35" />
+          <rect x="404" y="24" width="32" height="32" fill="#ffe9a3" />
+          <rect x="408" y="20" width="24" height="40" fill="#ffe9a3" />
+          <rect x="400" y="28" width="40" height="24" fill="#ffe9a3" />
+          <rect x="410" y="30" width="12" height="12" fill="#fff7d6" />
         </g>
-        <polygon points="0,560 240,430 470,545 720,415 980,540 1210,445 1440,545 1440,900 0,900" fill="#8fb573" opacity="0.75" />
-        <polygon points="0,650 300,545 620,645 930,540 1200,635 1440,565 1440,900 0,900" fill="#67984f" opacity="0.9" />
-        <rect y="700" width="1440" height="200" fill="url(#pineTex)" opacity="0.5" />
-        <rect y="790" width="1440" height="110" fill="#527f3e" />
-        <rect y="790" width="1440" height="110" fill="url(#grassTex)" />
+        <PixelCloud x={28} y={26} s={1.5} />
+        <PixelCloud x={196} y={14} s={1.15} o={0.95} />
+        <PixelCloud x={300} y={58} s={0.95} o={0.8} />
+        <PixelCloud x={96} y={72} s={0.8} o={0.7} />
+        {/* stepped distant hills */}
+        <path d={step([[0,196],[60,196],[60,178],[120,178],[120,190],[190,190],[190,168],[260,168],[260,186],[330,186],[330,172],[400,172],[400,188],[480,188]],300)} fill="#8fb573" />
+        <path d={step([[0,232],[80,232],[80,212],[160,212],[160,226],[250,226],[250,206],[340,206],[340,224],[420,224],[420,214],[480,214]],300)} fill="#67984f" />
+        {/* back pine row (smaller, lighter) rooted on the hill band */}
+        <rect x="0" y="252" width="480" height="48" fill="#527f3e" />
+        {backPines.map((x,i)=>(<PixelPine key={x} x={x} y={264} s={0.72} tone={1} />))}
+        {/* front pine row (larger, darker) rooted in the ground band */}
+        <rect x="0" y="276" width="480" height="24" fill="#3f6b31" />
+        {frontPines.map((x,i)=>(<PixelPine key={x} x={x} y={292} s={1.05} />))}
+        <rect x="0" y="292" width="480" height="8" fill="#33592a" />
+        {grassPx}
       </svg>
     </div>
   );
 }
 
 function Bust() {
+  // Blocky pixel bust: stepped head/neck/shoulders, column shading.
+  const rows = [
+    // [y, halfWidth, height]
+    [2,7,4],[6,10,6],[12,11,8],[20,10,6],[26,7,4],[30,5,4], // head+chin
+    [34,6,4], // neck
+    [38,13,4],[42,18,5],[47,21,6], // shoulders/base
+  ];
   return (
-    <svg className="bust" viewBox="0 0 80 92" aria-hidden="true" focusable="false">
-      <path d="M40 6 C55 6 63 18 63 34 C63 46 58 54 51 59 L56 68 C68 72 76 79 78 92 L2 92 C4 79 12 72 24 68 L29 59 C22 54 17 46 17 34 C17 18 25 6 40 6 Z"
-        fill="#c8d0dc" stroke="#46536a" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M24 22 C30 13 50 13 56 22 M27 62 C34 67 46 67 53 62 M14 82 C28 76 52 76 66 82"
-        stroke="#8d99ae" strokeWidth="2.4" fill="none" />
-      <path d="M40 6 L40 58" stroke="#aab5c6" strokeWidth="2" opacity="0.7" />
+    <svg className="bust" viewBox="0 0 48 54" shapeRendering="crispEdges" aria-hidden="true" focusable="false">
+      {rows.map(([y,hw,h],i)=>(
+        <g key={i}>
+          <rect x={24-hw} y={y} width={hw*2} height={h} fill="#c8d0dc" />
+          <rect x={24-hw} y={y} width="4" height={h} fill="#e2e8f1" />
+          <rect x={24+hw-4} y={y} width="4" height={h} fill="#93a1b5" />
+        </g>
+      ))}
+      <rect x="14" y="8" width="20" height="3" fill="#aab5c6" />
+      <rect x="10" y="44" width="28" height="3" fill="#aab5c6" />
     </svg>
   );
 }
@@ -135,34 +201,35 @@ function Bust() {
 function Mountain({ picks, onRemove }) {
   return (
     <div className="cliff">
-      <svg className="cliff-art" viewBox="0 0 680 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <svg className="cliff-art" viewBox="0 0 340 150" preserveAspectRatio="none" shapeRendering="crispEdges" aria-hidden="true" focusable="false">
         <defs>
-          <linearGradient id="granite" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#aeb9c9" />
-            <stop offset="0.35" stopColor="#93a1b5" />
-            <stop offset="0.75" stopColor="#78869c" />
-            <stop offset="1" stopColor="#626f85" />
-          </linearGradient>
+          <pattern id="graniteDither" width="8" height="8" patternUnits="userSpaceOnUse">
+            <rect width="4" height="4" fill="#ffffff" opacity="0.10" />
+            <rect x="4" y="4" width="4" height="4" fill="#1d2733" opacity="0.10" />
+          </pattern>
         </defs>
-        <polygon points="0,58 70,26 150,44 235,16 330,38 425,12 520,36 600,20 680,48 680,300 0,300" fill="url(#granite)" />
-        <polygon points="0,58 150,44 175,300 0,300" fill="#7c8aa0" opacity="0.65" />
-        <polygon points="330,38 425,12 455,300 345,300" fill="#c0c9d6" opacity="0.55" />
-        <polygon points="520,36 680,48 680,300 560,300" fill="#5f6d84" opacity="0.55" />
-        <g stroke="#54637a" strokeWidth="2.4" opacity="0.65" fill="none">
-          <path d="M8 104 L672 88 M4 152 L676 140 M10 204 L670 192 M6 252 L674 240" />
-          <path d="M120 46 L104 128 L132 196 L112 292 M300 34 L322 118 L298 206 L318 296 M486 28 L466 116 L492 198 L474 294 M604 30 L624 122 L600 214" />
+        {/* stepped cliff top + flat granite strata bands */}
+        <path d="M0 26 L34 26 L34 16 L76 16 L76 22 L118 22 L118 10 L162 10 L162 18 L206 18 L206 8 L250 8 L250 16 L294 16 L294 12 L340 12 L340 150 L0 150 Z" fill="#93a1b5" />
+        <rect x="0" y="34" width="340" height="16" fill="#aeb9c9" opacity="0.65" />
+        <rect x="0" y="66" width="340" height="16" fill="#78869c" opacity="0.65" />
+        <rect x="0" y="98" width="340" height="16" fill="#626f85" opacity="0.55" />
+        <rect x="0" y="128" width="340" height="22" fill="#54637a" opacity="0.6" />
+        {/* vertical facet columns */}
+        <rect x="0" y="26" width="84" height="124" fill="#7c8aa0" opacity="0.5" />
+        <rect x="162" y="18" width="66" height="132" fill="#c0c9d6" opacity="0.45" />
+        <rect x="272" y="16" width="68" height="134" fill="#5f6d84" opacity="0.5" />
+        <rect x="0" y="0" width="340" height="150" fill="url(#graniteDither)" />
+        {/* stepped cracks (axis-aligned only) */}
+        <g stroke="#46536a" strokeWidth="2" fill="none" opacity="0.7">
+          <path d="M58 24 L58 52 L50 52 L50 84 L58 84 L58 118" />
+          <path d="M146 20 L146 48 L154 48 L154 80 L146 80 L146 112" />
+          <path d="M236 16 L236 44 L228 44 L228 76 L236 76 L236 108" />
+          <path d="M306 14 L306 42 L314 42 L314 74 L306 74 L306 104" />
         </g>
-        <g fill="#2f5d3a">
-          {[18, 52, 612, 646].map((x) => (
-            <g key={x}>
-              <polygon points={`${x},238 ${x + 16},272 ${x + 8},272 ${x + 20},296 ${x - 4},296 ${x + 6},272 ${x - 2},272`} />
-            </g>
-          ))}
-        </g>
-        <g fill="#8d99ae" stroke="#46536a" strokeWidth="2">
-          <polygon points="92,296 122,272 150,296" />
-          <polygon points="500,296 534,268 566,296" />
-          <polygon points="286,296 312,276 340,296" />
+        {/* snow caps on the steps */}
+        <g fill="#eef3f9">
+          <rect x="34" y="13" width="42" height="3" /><rect x="118" y="7" width="44" height="3" />
+          <rect x="206" y="5" width="44" height="3" /><rect x="294" y="9" width="46" height="3" />
         </g>
       </svg>
       <div className="niches">
@@ -217,7 +284,7 @@ function Progress({ votes, pooled }) {
       <p className="proto-note">
         {pooled
           ? `${votes} ${votes === 1 ? "list" : "lists"} so far, counting everyone.`
-          : "Prototype count: votes on this device only."}
+          : "Counting lists on this device."}
       </p>
     </>
   );
@@ -236,6 +303,46 @@ function ResultRow({ candidate, pct, count, total, mine }) {
       <div className="result-sub">on {count} of {total} {total === 1 ? "list" : "lists"}</div>
     </li>
   );
+}
+
+// Share via the native sheet when available, else copy to clipboard.
+function ShareButton({ text, label = "Share", className = "secondary share-btn" }) {
+  const [msg, setMsg] = useState("");
+  async function share() {
+    try {
+      if (navigator.share) {
+        await navigator.share({ text });
+        setMsg("Shared!");
+        return;
+      }
+      throw new Error("no native share");
+    } catch (err) {
+      if (err && err.name === "AbortError") return; // user closed the sheet
+      try {
+        await navigator.clipboard.writeText(text);
+        setMsg("Copied!");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        setMsg("Copied!");
+      }
+    }
+    setTimeout(() => setMsg(""), 2500);
+  }
+  return (
+    <button type="button" className={className} onClick={share} aria-live="polite">
+      {msg || `↗ ${label}`}
+    </button>
+  );
+}
+
+function shareUrl(categoryId) {
+  const base = typeof window !== "undefined" ? window.location.origin + window.location.pathname : "";
+  return `${base}?cat=${encodeURIComponent(categoryId)}`;
 }
 
 export default function Home() {
@@ -258,6 +365,11 @@ export default function Home() {
   const [pooled, setPooled] = useState({});
 
   useEffect(() => {
+    // Deep link: ?cat=<categoryId> opens that mountain (share links).
+    try {
+      const cat = new URLSearchParams(window.location.search).get("cat");
+      if (cat && BUNDLED_CATEGORIES.some((c) => c.id === cat)) setCategoryId(cat);
+    } catch {}
     setVotes(loadJson(VOTES_KEY, {}));
     getDeviceId();
     setReady(true);
@@ -268,6 +380,10 @@ export default function Home() {
         const json = await res.json();
         if (json.pooled && Array.isArray(json.categories) && json.categories.length) {
           setCategories(json.categories);
+          try {
+            const cat = new URLSearchParams(window.location.search).get("cat");
+            if (cat && json.categories.some((c) => c.id === cat)) setCategoryId(cat);
+          } catch {}
           if (Array.isArray(json.groups)) setGroups(json.groups);
         }
       } catch {
@@ -297,6 +413,10 @@ export default function Home() {
 
   function openCategory(id) {
     setCategoryId(id);
+    try {
+      const url = id ? `?cat=${encodeURIComponent(id)}` : window.location.pathname;
+      window.history.replaceState(null, "", url);
+    } catch {}
     setBrowsing(false);
     setEditing(false);
     setQuery("");
@@ -394,7 +514,10 @@ export default function Home() {
 
   // Pooled results from Neon when available; otherwise this device only.
   const pooledCat = pooled[category.id] ?? null;
-  const isPooled = Boolean(pooledCat && pooledCat.totalBallots > 0);
+  // Pooled counts are known once /api/results answers — including a real
+  // 0 before anyone carves. If I voted but the pool still says 0, my
+  // ballot didn't reach the database, so fall back to on-device counts.
+  const isPooled = Boolean(pooledCat && (pooledCat.totalBallots > 0 || !myVote));
   const ballots = myVote ? [myVote] : [];
   const totalLists = isPooled ? pooledCat.totalBallots : ballots.length;
   const counts = new Map();
@@ -529,6 +652,17 @@ export default function Home() {
       </div>
       <h1>{category.emoji} {category.title}</h1>
       <p className="tagline">Pick your four. Carve them in stone.</p>
+      <div className="share-row">
+        <ShareButton
+          label="Share this mountain"
+          className="secondary share-btn share-small"
+          text={
+            myVote
+              ? `My Mount Rushmore of ${category.title}: ${myVote.map((id) => byId.get(id)?.name ?? id).join(", ")} — carve yours: ${shareUrl(category.id)}`
+              : `Mount Rushmore of ${category.title} — pick your four: ${shareUrl(category.id)}`
+          }
+        />
+      </div>
 
       <Mountain
         picks={
@@ -551,7 +685,7 @@ export default function Home() {
             is how often it shows up on people&apos;s lists.{" "}
             {isPooled
               ? `${totalLists} ${totalLists === 1 ? "list" : "lists"} so far, counting everyone.`
-              : `Right now this counts lists on this device only (${totalLists} ${totalLists === 1 ? "list" : "lists"} so far).`}
+              : `Counting lists on this device (${totalLists} ${totalLists === 1 ? "list" : "lists"} so far).`}
           </p>
           <h3 className="results-heading">Top of the mountain so far</h3>
           <ul>
@@ -567,6 +701,11 @@ export default function Home() {
             ))}
           </ul>
           <div className="actions">
+            <ShareButton
+              label="Share my four"
+              className="carve share-btn"
+              text={`My Mount Rushmore of ${category.title}: ${myVote.map((id) => byId.get(id)?.name ?? id).join(", ")} — carve yours: ${shareUrl(category.id)}`}
+            />
             <button
               type="button"
               className="secondary"
@@ -647,6 +786,7 @@ export default function Home() {
           <input
             type="text"
             placeholder="Suggest a missing candidate"
+            maxLength={200}
             value={suggestion}
             onChange={(e) => setSuggestion(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && submitSuggestion()}
@@ -667,7 +807,10 @@ export default function Home() {
 function Footer() {
   return (
     <footer className="footer">
-      <span>Unofficial fan game · prototype</span>
+      <div className="footer-lines">
+        <span>Unofficial fan game. Not affiliated with the National Park Service.</span>
+        <span>Votes are anonymous; a random device ID prevents double-voting.</span>
+      </div>
       <button type="button" className="coffee" disabled title="Coming soon">
         ☕ Buy me a coffee (soon)
       </button>

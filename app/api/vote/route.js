@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSql, ensureReady, isLiveCategory } from "../../../lib/db";
+import { rateLimited } from "../../../lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,12 @@ export async function POST(request) {
   }
   if (typeof deviceId !== "string" || !deviceId || deviceId.length > 128) {
     return badRequest("deviceId is required");
+  }
+  if (rateLimited(`vote:${deviceId}`, 20)) {
+    return NextResponse.json(
+      { pooled: true, error: "Slow down — too many votes this minute" },
+      { status: 429 }
+    );
   }
 
   try {
@@ -91,6 +98,12 @@ export async function DELETE(request) {
   const { categoryId, deviceId } = body ?? {};
   if (typeof deviceId !== "string" || !deviceId || deviceId.length > 128) {
     return badRequest("deviceId is required");
+  }
+  if (rateLimited(`vote:${deviceId}`, 20)) {
+    return NextResponse.json(
+      { pooled: true, error: "Slow down — too many requests this minute" },
+      { status: 429 }
+    );
   }
 
   try {
